@@ -46,7 +46,7 @@ class PromptsScreen extends StatelessWidget {
         title: Text('Prompt library', style: theme.textTheme.titleLarge),
       ),
       body: ListView(
-        padding: const EdgeInsets.fromLTRB(16, 8, 16, 24),
+        padding: const EdgeInsets.fromLTRB(20, 12, 20, 24),
         children: <Widget>[
           Text(
             'Tap a prompt to start a chat with it.',
@@ -58,7 +58,7 @@ class PromptsScreen extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: <Widget>[
                 Padding(
-                  padding: const EdgeInsets.only(top: 16, bottom: 4),
+                  padding: const EdgeInsets.only(top: 20, bottom: 8),
                   child: Text(
                     entry.key.toUpperCase(),
                     style: theme.textTheme.bodySmall?.copyWith(
@@ -75,7 +75,7 @@ class PromptsScreen extends StatelessWidget {
                           color: theme.colorScheme.primary,
                         ),
                         title: Text(prompt),
-                        trailing: const AppIcon(AppIconKind.chevronRight, size: 14),
+                        trailing: const AppIcon(AppIconKind.chevronRight, size: 20),
                         onTap: () => onUsePrompt(prompt),
                       );
                     }).toList(),

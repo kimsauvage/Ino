@@ -43,8 +43,8 @@ class _TypingIndicatorState extends State<TypingIndicator>
         );
       },
       child: Container(
-        width: 7,
-        height: 7,
+        width: 8,
+        height: 8,
         decoration: BoxDecoration(
           color: Theme.of(context)
               .colorScheme
@@ -60,20 +60,20 @@ class _TypingIndicatorState extends State<TypingIndicator>
   Widget build(BuildContext context) {
     final isDark = Theme.of(context).brightness == Brightness.dark;
     return Padding(
-      padding: const EdgeInsets.symmetric(vertical: 4),
+      padding: const EdgeInsets.symmetric(vertical: 6),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: <Widget>[
           const Mascot(
             state: MascotState.thinking,
-            size: 36,
+            size: 40,
             interactive: false,
             tiltEnabled: false,
           ),
-          const SizedBox(width: 8),
+          const SizedBox(width: 10),
           Container(
             padding: const EdgeInsets.symmetric(
-              horizontal: DesignTokens.space16,
+              horizontal: DesignTokens.space20,
               vertical: DesignTokens.space12,
             ),
             decoration: BoxDecoration(

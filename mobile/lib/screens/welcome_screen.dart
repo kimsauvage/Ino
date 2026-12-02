@@ -23,23 +23,23 @@ class WelcomeScreen extends StatelessWidget {
 
   Widget _featureRow(BuildContext context, AppIconKind icon, String text) {
     return Padding(
-      padding: const EdgeInsets.symmetric(vertical: 6),
+      padding: const EdgeInsets.symmetric(vertical: 10),
       child: Row(
         children: <Widget>[
           Container(
-            width: 36,
-            height: 36,
+            width: 44,
+            height: 44,
             decoration: BoxDecoration(
               color: Theme.of(context).colorScheme.primary.withValues(alpha: 0.08),
               borderRadius: BorderRadius.circular(DesignTokens.radiusMd),
             ),
             child: AppIcon(
               icon,
-              size: 20,
+              size: 24,
               color: Theme.of(context).colorScheme.primary,
             ),
           ),
-          const SizedBox(width: 12),
+          const SizedBox(width: 16),
           Expanded(
             child: Text(text, style: Theme.of(context).textTheme.bodyMedium),
           ),
@@ -62,15 +62,15 @@ class WelcomeScreen extends StatelessWidget {
             children: <Widget>[
               const Spacer(flex: 2),
               const Center(
-                child: Mascot(state: MascotState.happy, size: 120),
+                child: Mascot(state: MascotState.happy, size: 136),
               ),
-              const SizedBox(height: 24),
+              const SizedBox(height: 40),
               Text(
                 'Ino',
                 textAlign: TextAlign.center,
-                style: theme.textTheme.displayLarge?.copyWith(fontSize: 36),
+                style: theme.textTheme.displayLarge?.copyWith(fontSize: 40),
               ),
-              const SizedBox(height: 8),
+              const SizedBox(height: 12),
               Text(
                 'Your AI agent, ready to help.\nChat, plan, write and create — in one place.',
                 textAlign: TextAlign.center,
@@ -81,7 +81,7 @@ class WelcomeScreen extends StatelessWidget {
                   height: 1.5,
                 ),
               ),
-              const SizedBox(height: 32),
+              const SizedBox(height: 40),
               _featureRow(context, AppIconKind.chat,
                   'Chat with an agent that remembers context'),
               _featureRow(context, AppIconKind.mic,
@@ -104,7 +104,7 @@ class WelcomeScreen extends StatelessWidget {
                       child: const Text('Sign in'),
                     ),
                   ),
-                  const SizedBox(width: 12),
+                  const SizedBox(width: 16),
                   Expanded(
                     child: OutlinedButton(
                       onPressed: onSignUp,

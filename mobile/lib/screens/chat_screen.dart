@@ -149,8 +149,8 @@ class _ChatScreenState extends State<ChatScreen> {
         ),
         title: Row(
           children: <Widget>[
-            const AgentAvatar(size: 36),
-            const SizedBox(width: 10),
+            const AgentAvatar(size: 40),
+            const SizedBox(width: 12),
             Expanded(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -201,8 +201,8 @@ class _ChatScreenState extends State<ChatScreen> {
                 : ListView.builder(
                     controller: _scrollController,
                     padding: const EdgeInsets.symmetric(
-                      horizontal: 12,
-                      vertical: 8,
+                      horizontal: 20,
+                      vertical: 12,
                     ),
                     itemCount: _conversation.messages.length +
                         (_isTyping ? 1 : 0),
@@ -243,17 +243,17 @@ class _WelcomeEmptyState extends StatelessWidget {
   Widget build(BuildContext context) {
     return Center(
       child: SingleChildScrollView(
-        padding: const EdgeInsets.all(24),
+        padding: const EdgeInsets.all(32),
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: <Widget>[
-            const Mascot(state: MascotState.happy, size: 96),
-            const SizedBox(height: 16),
+            const Mascot(state: MascotState.happy, size: 112),
+            const SizedBox(height: 24),
             Text(
               'Hello, I’m Ino.',
-              style: Theme.of(context).textTheme.titleLarge,
+              style: Theme.of(context).textTheme.headlineMedium,
             ),
-            const SizedBox(height: 8),
+            const SizedBox(height: 12),
             Text(
               'Ask me anything — I can chat, write, plan and explain.',
               textAlign: TextAlign.center,
@@ -276,13 +276,13 @@ class _SuggestionChips extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       alignment: Alignment.centerLeft,
-      padding: const EdgeInsets.fromLTRB(12, 4, 12, 8),
+      padding: const EdgeInsets.fromLTRB(20, 8, 20, 12),
       child: SingleChildScrollView(
         scrollDirection: Axis.horizontal,
         child: Row(
           children: MockData.suggestionChips.map((chip) {
             return Padding(
-              padding: const EdgeInsets.only(right: 8),
+              padding: const EdgeInsets.only(right: 10),
               child: ActionChip(
                 label: Text(chip),
                 onPressed: () => onSuggestion(chip),

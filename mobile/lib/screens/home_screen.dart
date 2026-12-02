@@ -75,7 +75,7 @@ class _HomeScreenState extends State<HomeScreen> {
         leading: Builder(
           builder: (context) {
             return IconButton(
-              icon: const AppIcon(AppIconKind.menu),
+              icon: const AppIcon(AppIconKind.menu, size: 28),
               tooltip: 'Menu',
               onPressed: () => Scaffold.of(context).openDrawer(),
             );
@@ -83,24 +83,24 @@ class _HomeScreenState extends State<HomeScreen> {
         ),
         title: Row(
           children: <Widget>[
-            const AgentAvatar(size: 36),
-            const SizedBox(width: 12),
+            const AgentAvatar(size: 40),
+            const SizedBox(width: 16),
             Text('Chats', style: Theme.of(context).textTheme.titleLarge),
           ],
         ),
         actions: <Widget>[
           IconButton(
-            icon: const AppIcon(AppIconKind.search),
+            icon: const AppIcon(AppIconKind.search, size: 28),
             tooltip: 'Search all chats',
             onPressed: widget.onOpenSearch,
           ),
           IconButton(
-            icon: const AppIcon(AppIconKind.folder),
+            icon: const AppIcon(AppIconKind.folder, size: 28),
             tooltip: 'Files',
             onPressed: widget.onOpenFiles,
           ),
           IconButton(
-            icon: const AppIcon(AppIconKind.edit),
+            icon: const AppIcon(AppIconKind.edit, size: 28),
             tooltip: 'New chat',
             onPressed: widget.onNewChat,
           ),
@@ -109,7 +109,7 @@ class _HomeScreenState extends State<HomeScreen> {
       body: Column(
         children: <Widget>[
           Padding(
-            padding: const EdgeInsets.fromLTRB(16, 8, 16, 4),
+            padding: const EdgeInsets.fromLTRB(20, 12, 20, 8),
             child: TextField(
               controller: _searchController,
               onChanged: (value) => setState(() => _query = value),
@@ -166,7 +166,7 @@ class _EmptyState extends StatelessWidget {
           mainAxisSize: MainAxisSize.min,
           children: <Widget>[
             AppIcon(AppIconKind.chat,
-              size: 56,
+              size: 64,
               color: Theme.of(context).colorScheme.primary.withValues(alpha: 0.4),
             ),
             const SizedBox(height: 16),
@@ -220,14 +220,14 @@ class _AppDrawer extends StatelessWidget {
     VoidCallback onTap,
   ) {
     return ListTile(
-      leading: AppIcon(icon, size: 20),
+      leading: AppIcon(icon, size: 24),
       title: Text(
         label,
         style: Theme.of(context).textTheme.titleMedium,
       ),
       contentPadding: const EdgeInsets.symmetric(
-        horizontal: 16,
-        vertical: 2,
+        horizontal: 20,
+        vertical: 6,
       ),
       onTap: () {
         Navigator.of(context).pop();
@@ -246,15 +246,15 @@ class _AppDrawer extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: <Widget>[
             Padding(
-              padding: const EdgeInsets.fromLTRB(16, 16, 16, 12),
+              padding: const EdgeInsets.fromLTRB(20, 20, 20, 16),
               child: Row(
                 children: <Widget>[
                   const Mascot(
-                    size: 44,
+                    size: 52,
                     interactive: false,
                     tiltEnabled: false,
                   ),
-                  const SizedBox(width: 12),
+                  const SizedBox(width: 16),
                   Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: <Widget>[
@@ -282,7 +282,7 @@ class _AppDrawer extends StatelessWidget {
             _item(context, AppIconKind.settings, 'Settings', onOpenSettings),
             const Spacer(),
             Padding(
-              padding: const EdgeInsets.all(16),
+              padding: const EdgeInsets.all(20),
               child: Text(
                 'Ino 1.0.0 — UI template',
                 style: theme.textTheme.bodySmall,

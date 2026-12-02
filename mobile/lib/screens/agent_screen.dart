@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import '../widgets/app_icons.dart';
 
 import '../theme/app_theme.dart';
+import '../widgets/app_icons.dart';
 import '../widgets/agent_avatar.dart';
 
 /// What the agent can do: capability cards + how it works.
@@ -23,29 +24,29 @@ class AgentScreen extends StatelessWidget {
 
   Widget _capabilityCard(
     BuildContext context, {
-    required IconData icon,
+    required AppIconKind icon,
     required String title,
     required String description,
   }) {
     final theme = Theme.of(context);
     return Card(
       child: Padding(
-        padding: const EdgeInsets.all(16),
+        padding: const EdgeInsets.all(20),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: <Widget>[
             Container(
-              width: 44,
-              height: 44,
+              width: 52,
+              height: 52,
               decoration: BoxDecoration(
                 color: theme.colorScheme.primary.withValues(alpha: 0.08),
                 borderRadius: BorderRadius.circular(DesignTokens.radiusMd),
               ),
-              child: Icon(icon, color: theme.colorScheme.primary),
+              child: AppIcon(icon, size: 26, color: theme.colorScheme.primary),
             ),
-            const SizedBox(height: 12),
+            const SizedBox(height: 16),
             Text(title, style: theme.textTheme.titleMedium),
-            const SizedBox(height: 4),
+            const SizedBox(height: 8),
             Text(
               description,
               style: theme.textTheme.bodySmall,
@@ -58,12 +59,12 @@ class AgentScreen extends StatelessWidget {
 
   Widget _stepRow(BuildContext context, String number, String text) {
     return Padding(
-      padding: const EdgeInsets.symmetric(vertical: 6),
+      padding: const EdgeInsets.symmetric(vertical: 10),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: <Widget>[
           CircleAvatar(
-            radius: 13,
+            radius: 15,
             backgroundColor: DesignTokens.accent,
             foregroundColor: DesignTokens.ink,
             child: Text(
@@ -74,7 +75,7 @@ class AgentScreen extends StatelessWidget {
               ),
             ),
           ),
-          const SizedBox(width: 12),
+          const SizedBox(width: 16),
           Expanded(
             child: Text(text, style: Theme.of(context).textTheme.bodyMedium),
           ),
@@ -92,28 +93,28 @@ class AgentScreen extends StatelessWidget {
         title: Text('Agent', style: theme.textTheme.titleLarge),
       ),
       body: SingleChildScrollView(
-        padding: const EdgeInsets.all(16),
+        padding: const EdgeInsets.all(20),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: <Widget>[
             Card(
               child: Padding(
-                padding: const EdgeInsets.all(20),
+                padding: const EdgeInsets.all(24),
                 child: Row(
                   children: <Widget>[
-                    const AgentAvatar(size: 64),
-                    const SizedBox(width: 16),
+                    const AgentAvatar(size: 72),
+                    const SizedBox(width: 20),
                     Expanded(
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: <Widget>[
                           Text('Ino', style: theme.textTheme.titleLarge),
-                          const SizedBox(height: 4),
+                          const SizedBox(height: 8),
                           Text(
                             'Your AI agent',
                             style: theme.textTheme.bodyMedium,
                           ),
-                          const SizedBox(height: 6),
+                          const SizedBox(height: 8),
                           Row(
                             children: <Widget>[
                               Container(
@@ -138,15 +139,15 @@ class AgentScreen extends StatelessWidget {
                 ),
               ),
             ),
-            const SizedBox(height: 16),
+            const SizedBox(height: 24),
             Text('Capabilities', style: theme.textTheme.titleMedium),
-            const SizedBox(height: 8),
+            const SizedBox(height: 12),
             GridView.count(
               crossAxisCount: 2,
               shrinkWrap: true,
               physics: const NeverScrollableScrollPhysics(),
-              mainAxisSpacing: 12,
-              crossAxisSpacing: 12,
+              mainAxisSpacing: 16,
+              crossAxisSpacing: 16,
               childAspectRatio: 0.95,
               children: <Widget>[
                 _capabilityCard(
@@ -175,12 +176,12 @@ class AgentScreen extends StatelessWidget {
                 ),
               ],
             ),
-            const SizedBox(height: 16),
+            const SizedBox(height: 24),
             Text('How it works', style: theme.textTheme.titleMedium),
-            const SizedBox(height: 8),
+            const SizedBox(height: 12),
             Card(
               child: Padding(
-                padding: const EdgeInsets.all(16),
+                padding: const EdgeInsets.all(20),
                 child: Column(
                   children: <Widget>[
                     _stepRow(context, '1', 'Type or speak your request.'),
@@ -190,7 +191,7 @@ class AgentScreen extends StatelessWidget {
                 ),
               ),
             ),
-            const SizedBox(height: 20),
+            const SizedBox(height: 24),
             ElevatedButton(
               onPressed: onStartChat,
               child: const Text('Start a new chat'),

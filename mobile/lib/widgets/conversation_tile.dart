@@ -47,31 +47,31 @@ class ConversationTile extends StatelessWidget {
       onTap: onTap,
       child: Padding(
         padding: const EdgeInsets.symmetric(
-          horizontal: DesignTokens.space16,
-          vertical: DesignTokens.space12,
+          horizontal: DesignTokens.space20,
+          vertical: DesignTokens.space16,
         ),
         child: Row(
           children: <Widget>[
             Container(
-              width: 48,
-              height: 48,
+              width: 56,
+              height: 56,
               decoration: BoxDecoration(
                 color: isDark
                     ? DesignTokens.surfaceMutedDark
                     : DesignTokens.surfaceMuted,
                 borderRadius: BorderRadius.circular(
-                  DesignTokens.radiusMd,
+                  DesignTokens.radiusCard,
                 ),
               ),
               child: Center(
                 child: AppIcon(
                   AppIconKind.chat,
-                  size: 22,
+                  size: 26,
                   color: theme.colorScheme.onSurfaceVariant,
                 ),
               ),
             ),
-            const SizedBox(width: DesignTokens.space12),
+            const SizedBox(width: DesignTokens.space16),
             Expanded(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -82,7 +82,7 @@ class ConversationTile extends StatelessWidget {
                     overflow: TextOverflow.ellipsis,
                     style: theme.textTheme.titleMedium,
                   ),
-                  const SizedBox(height: DesignTokens.space2),
+                  const SizedBox(height: DesignTokens.space4),
                   Text(
                     conversation.lastMessagePreview,
                     maxLines: 1,
@@ -92,7 +92,7 @@ class ConversationTile extends StatelessWidget {
                 ],
               ),
             ),
-            const SizedBox(width: DesignTokens.space8),
+            const SizedBox(width: DesignTokens.space12),
             Text(
               _timeLabel(conversation.updatedAt),
               style: theme.textTheme.bodySmall,

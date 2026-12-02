@@ -4,39 +4,28 @@ import 'package:flutter/material.dart';
 
 // ---------------------------------------------------------------------------
 // Ino mascot — drawn entirely in code with CustomPainter (no image assets).
-// Flat editorial style: ink body + amber details on paper.
+//
+// New character (redesigned from scratch): a soft rounded pebble —
+// slightly wider at the bottom, solid ink body, two BIG expressive
+// eyes (white sclera, ink pupil, tiny highlight), a small warm smile,
+// tiny arms, and two small amber feet as the single amber accent.
+// No antenna, no robot parts, no glow. Flat, friendly, modern —
+// in the spirit of good product mascots (Duolingo, Notion).
 // ---------------------------------------------------------------------------
 
 // Light palette.
 const Color _kPaper = Color(0xFFFAF7F1);
-const Color _kSurfaceLight = Color(0xFFFFFFFF);
-const Color _kMutedLight = Color(0xFFF2EEE6);
 const Color _kInkLight = Color(0xFF1C1917);
-const Color _kInkSecondaryLight = Color(0xFF6E675F);
-const Color _kHairlineLight = Color(0xFFE7E0D3);
 const Color _kAccentLight = Color(0xFFB07E2E);
-const Color _kAccentInkLight = Color(0xFF8A5E14);
-const Color _kAccentSoftLight = Color(0xFFF7EBD2);
 
 // Dark palette.
-const Color _kBgDark = Color(0xFF171310);
-const Color _kSurfaceDark = Color(0xFF211C17);
-const Color _kMutedDark = Color(0xFF2C2620);
 const Color _kInkDark = Color(0xFFF5F0E6);
-const Color _kInkSecondaryDark = Color(0xFFB0A696);
-const Color _kHairlineDark = Color(0xFF38312A);
 const Color _kAccentDark = Color(0xFFD9A441);
-const Color _kAccentSoftDark = Color(0xFF3A2C15);
-
-// Semantic palette.
-const Color _kSuccess = Color(0xFF5F7D5A);
-const Color _kWarning = Color(0xFFB07E2E);
-const Color _kError = Color(0xFFB0512F);
 
 /// The mascot's current expression / activity.
 enum MascotState { idle, listening, thinking, speaking, happy }
 
-/// A friendly bean-shaped mascot named Ino, drawn entirely in code.
+/// A friendly pebble-shaped mascot named Ino, drawn entirely in code.
 ///
 /// Tap it (when [interactive] is true) and it jumps, waves and smiles.
 /// Drag it (when [tiltEnabled] is true) to tilt it in 3D; it springs
@@ -70,7 +59,6 @@ class _MascotState extends State<Mascot> with TickerProviderStateMixin {
   late final AnimationController _breathController;
   late final AnimationController _blinkController;
   late final AnimationController _tapController;
-  late final AnimationController _dotsController;
   late final AnimationController _speakController;
   late final AnimationController _tiltReturnController;
 
@@ -106,13 +94,7 @@ class _MascotState extends State<Mascot> with TickerProviderStateMixin {
       duration: const Duration(milliseconds: 900),
     );
 
-    // Thinking thought-dots: continuous rise loop.
-    _dotsController = AnimationController(
-      vsync: this,
-      duration: const Duration(milliseconds: 1500),
-    )..repeat();
-
-    // Speaking sound arcs: continuous pulse loop.
+    // Speaking mouth: continuous pulse loop.
     _speakController = AnimationController(
       vsync: this,
       duration: const Duration(milliseconds: 900),
@@ -142,7 +124,6 @@ class _MascotState extends State<Mascot> with TickerProviderStateMixin {
     _breathController.dispose();
     _blinkController.dispose();
     _tapController.dispose();
-    _dotsController.dispose();
     _speakController.dispose();
     _tiltReturnController.dispose();
     super.dispose();
@@ -191,7 +172,6 @@ class _MascotState extends State<Mascot> with TickerProviderStateMixin {
         _breathController,
         _blinkController,
         _tapController,
-        _dotsController,
         _speakController,
         _tiltReturnController,
       ]),
@@ -249,7 +229,6 @@ class _MascotState extends State<Mascot> with TickerProviderStateMixin {
                   waveAmount: wave,
                   tiltX: tiltX,
                   tiltY: tiltY,
-                  dotsTime: _dotsController.value,
                   speakTime: _speakController.value,
                   isDark: isDark,
                 ),
@@ -272,7 +251,6 @@ class _MascotPainter extends CustomPainter {
     required this.waveAmount,
     required this.tiltX,
     required this.tiltY,
-    required this.dotsTime,
     required this.speakTime,
     required this.isDark,
   });
@@ -285,7 +263,6 @@ class _MascotPainter extends CustomPainter {
   final double waveAmount;
   final double tiltX;
   final double tiltY;
-  final double dotsTime;
   final double speakTime;
   final bool isDark;
 
@@ -295,17 +272,32 @@ class _MascotPainter extends CustomPainter {
     final double h = size.height;
     final double u = w / 72.0; // unit scale: designed on a 72x72 box
 
-    // Theme-aware colours: ink body on light, paper body on dark.
+    // Theme-aware colours: ink pebble on light, paper pebble on dark.
+    // Eyes are the opposite colour; the feet carry the single amber accent.
     final Color bodyColor = isDark ? _kInkDark : _kInkLight;
     final Color faceColor = isDark ? _kInkLight : _kPaper;
     final Color accent = isDark ? _kAccentDark : _kAccentLight;
-    final Color cheekColor = accent;
 
     final Paint bodyPaint = Paint()..color = bodyColor;
     final Paint facePaint = Paint()..color = faceColor;
     final Paint accentPaint = Paint()..color = accent;
-    final Paint cheekPaint = Paint()
-      ..color = cheekColor.withValues(alpha: 0.85);
+
+    final double cx = w / 2;
+
+    // --- Ground shadow (shrinks while jumping) ---------------------------
+    final double jumpFactor =
+        jumpOffset == 0 ? 0 : (-jumpOffset / 14.0).clamp(0.0, 1.0);
+    final Paint shadowPaint = Paint()
+      ..color = (isDark ? _kPaper : _kInkLight)
+          .withValues(alpha: (0.10 * (1.0 - jumpFactor * 0.6)));
+    canvas.drawOval(
+      Rect.fromCenter(
+        center: Offset(cx, h * 0.94),
+        width: 34 * u * (1.0 - jumpFactor * 0.25),
+        height: 4.5 * u,
+      ),
+      shadowPaint,
+    );
 
     canvas.save();
     // Breathing scale + sway around the centre, then the tap jump.
@@ -315,96 +307,78 @@ class _MascotPainter extends CustomPainter {
     canvas.translate(0, jumpOffset);
     canvas.translate(-w / 2, -h / 2);
 
-    final double cx = w / 2;
-    final double bodyTop = h * 0.22;
-    final double bodyBottom = h * 0.90;
-    final double bodyWidth = w * 0.74;
-    final double bodyHeight = bodyBottom - bodyTop;
-
-    // --- Antenna -----------------------------------------------------------
-    final bool antennaRaised = state == MascotState.listening;
-    final double antennaHeight = (antennaRaised ? 16.0 : 11.0) * u;
-    final double antennaTopY = bodyTop - antennaHeight;
-    final Paint antennaPaint = Paint()
-      ..color = bodyColor
-      ..strokeWidth = 2.5 * u
-      ..strokeCap = StrokeCap.round;
-    canvas.drawLine(
-      Offset(cx, bodyTop + 2 * u),
-      Offset(cx, antennaTopY),
-      antennaPaint,
-    );
-    // Small amber tip dot.
-    canvas.drawCircle(Offset(cx, antennaTopY), 3.4 * u, accentPaint);
-
-    // --- Feet --------------------------------------------------------------
+    // --- Amber feet: two small ovals peeking out under the body ---------
     canvas.drawOval(
       Rect.fromCenter(
-        center: Offset(cx - 13 * u, bodyBottom - 1 * u),
-        width: 16 * u,
-        height: 7 * u,
+        center: Offset(cx - 11 * u, h * 0.875),
+        width: 13 * u,
+        height: 5.5 * u,
       ),
-      bodyPaint,
+      accentPaint,
     );
     canvas.drawOval(
       Rect.fromCenter(
-        center: Offset(cx + 13 * u, bodyBottom - 1 * u),
-        width: 16 * u,
-        height: 7 * u,
+        center: Offset(cx + 11 * u, h * 0.875),
+        width: 13 * u,
+        height: 5.5 * u,
       ),
-      bodyPaint,
+      accentPaint,
     );
 
-    // --- Arms (stroked lines, round caps) ---------------------------------
+    // --- Tiny arms (stroked, round caps) ---------------------------------
     final Paint armPaint = Paint()
       ..color = bodyColor
-      ..strokeWidth = 4.5 * u
+      ..strokeWidth = 5.0 * u
       ..strokeCap = StrokeCap.round;
 
-    // Left arm: resting down, or raised near the face when thinking.
-    final Offset leftStart = Offset(cx - bodyWidth / 2 + 2 * u, h * 0.56);
-    final Offset leftEnd = state == MascotState.thinking
-        ? Offset(cx - bodyWidth / 2 - 4 * u, h * 0.44)
-        : Offset(cx - bodyWidth / 2 - 7 * u, h * 0.66);
-    canvas.drawLine(leftStart, leftEnd, armPaint);
+    // Left arm: small nub resting at the side.
+    canvas.drawLine(
+      Offset(cx - 24 * u, h * 0.60),
+      Offset(cx - 31 * u, h * 0.70),
+      armPaint,
+    );
 
     // Right arm: waves when happy / tapped, otherwise rests down.
     final bool waving = state == MascotState.happy || waveAmount != 0;
-    final Offset rightStart = Offset(cx + bodyWidth / 2 - 2 * u, h * 0.56);
+    final Offset rightStart = Offset(cx + 24 * u, h * 0.60);
     final Offset rightEnd = waving
         ? Offset(
-            cx + bodyWidth / 2 + 8 * u,
-            h * 0.38 + waveAmount * 5 * u,
+            cx + 31 * u,
+            h * 0.44 + waveAmount * 5 * u,
           )
-        : Offset(cx + bodyWidth / 2 + 7 * u, h * 0.66);
+        : Offset(cx + 31 * u, h * 0.70);
     canvas.drawLine(rightStart, rightEnd, armPaint);
 
-    // --- Body: small rounded bean/blob -------------------------------------
-    final RRect bodyRect = RRect.fromRectAndRadius(
-      Rect.fromCenter(
-        center: Offset(cx, bodyTop + bodyHeight / 2),
-        width: bodyWidth,
-        height: bodyHeight,
-      ),
-      Radius.circular(30 * u),
-    );
-    canvas.drawRRect(bodyRect, bodyPaint);
+    // --- Body: soft pebble, slightly wider at the bottom -----------------
+    // Egg-like silhouette: narrow rounded top, full round bottom.
+    final Path pebble = Path()
+      ..moveTo(cx, h * 0.17)
+      ..cubicTo(cx + 14 * u, h * 0.17, cx + 26 * u, h * 0.35, cx + 26 * u,
+          h * 0.55)
+      ..cubicTo(cx + 26 * u, h * 0.75, cx + 14 * u, h * 0.86, cx, h * 0.86)
+      ..cubicTo(cx - 14 * u, h * 0.86, cx - 26 * u, h * 0.75, cx - 26 * u,
+          h * 0.55)
+      ..cubicTo(cx - 26 * u, h * 0.35, cx - 14 * u, h * 0.17, cx, h * 0.17)
+      ..close();
+    canvas.drawPath(pebble, bodyPaint);
 
-    // --- Face: parallax a few px opposite to the tilt ----------------------
+    // --- Face: parallax a few px opposite to the tilt --------------------
     final double parallaxX = -tiltY * 30;
     final double parallaxY = -tiltX * 22;
     canvas.save();
     canvas.translate(parallaxX, parallaxY);
 
-    final double eyeY = state == MascotState.thinking ? h * 0.46 : h * 0.50;
-    final double eyeDX = 11 * u;
-    final double eyeR = state == MascotState.listening ? 4.2 * u : 3.6 * u;
-
-    // Slight forward lean when listening: shift the face down a touch.
-    final double lean = state == MascotState.listening ? 2.0 * u : 0.0;
+    final double eyeY = h * 0.51;
+    final double eyeDX = 10 * u;
+    final double eyeR =
+        state == MascotState.listening ? 7.4 * u : 6.8 * u;
+    // Thinking: pupils glance up. Otherwise pupils sit slightly low,
+    // which reads as warm and friendly.
+    final double pupilDY =
+        state == MascotState.thinking ? -2.5 * u : 1.0 * u;
 
     if (state == MascotState.happy) {
-      // Eyes as upward arcs.
+      // Happy eyes: upward arcs.
       final Paint arcPaint = Paint()
         ..color = faceColor
         ..strokeWidth = 2.6 * u
@@ -412,7 +386,7 @@ class _MascotPainter extends CustomPainter {
         ..style = PaintingStyle.stroke;
       for (final double dx in <double>[-eyeDX, eyeDX]) {
         canvas.drawArc(
-          Rect.fromCircle(center: Offset(cx + dx, eyeY + lean), radius: 4.5 * u),
+          Rect.fromCircle(center: Offset(cx + dx, eyeY), radius: 5.5 * u),
           math.pi,
           math.pi,
           false,
@@ -420,59 +394,65 @@ class _MascotPainter extends CustomPainter {
         );
       }
     } else {
-      // Eyes: circles squashed vertically while blinking (scaleY -> ~0.1).
+      // Big expressive eyes: white sclera, ink pupil, tiny highlight.
+      // Squashed vertically while blinking (scaleY -> ~0.1).
       final double eyeScaleY = 1.0 - blinkAmount * 0.9;
       for (final double dx in <double>[-eyeDX, eyeDX]) {
         canvas.save();
-        canvas.translate(cx + dx, eyeY + lean);
+        canvas.translate(cx + dx, eyeY);
         canvas.scale(1.0, eyeScaleY);
+        // Sclera.
         canvas.drawCircle(Offset.zero, eyeR, facePaint);
+        // Pupil.
+        canvas.drawCircle(Offset(0, pupilDY), eyeR * 0.5, bodyPaint);
+        // Highlight dot.
+        canvas.drawCircle(
+          Offset(eyeR * 0.22, -eyeR * 0.28 + pupilDY),
+          eyeR * 0.18,
+          facePaint,
+        );
         canvas.restore();
       }
     }
 
-    // Amber cheeks (always, so the face reads on both themes).
-    canvas.drawCircle(
-      Offset(cx - 19 * u, h * 0.60 + lean),
-      3.2 * u,
-      cheekPaint,
-    );
-    canvas.drawCircle(
-      Offset(cx + 19 * u, h * 0.60 + lean),
-      3.2 * u,
-      cheekPaint,
-    );
-
     // Mouth.
-    final Paint mouthPaint = Paint()
-      ..color = faceColor
-      ..strokeWidth = 2.4 * u
-      ..strokeCap = StrokeCap.round
-      ..style = PaintingStyle.stroke;
-    final double mouthY = h * 0.63 + lean;
+    final double mouthY = h * 0.68;
     if (state == MascotState.speaking) {
-      // Open mouth: small filled ellipse.
+      // Open mouth: small filled ellipse, height animated.
       canvas.drawOval(
         Rect.fromCenter(
           center: Offset(cx, mouthY + 1 * u),
-          width: 10 * u,
-          height: 7 * u + math.sin(speakTime * math.pi * 2) * 1.5 * u,
+          width: 9 * u,
+          height: (5.0 + math.sin(speakTime * math.pi * 2) * 1.5) * u,
         ),
         facePaint,
       );
+    } else if (state == MascotState.thinking) {
+      // Small "o" mouth while thinking.
+      canvas.drawCircle(Offset(cx, mouthY), 2.2 * u, facePaint);
     } else if (state == MascotState.happy) {
       // Big open smile.
+      final Paint mouthPaint = Paint()
+        ..color = faceColor
+        ..strokeWidth = 2.6 * u
+        ..strokeCap = StrokeCap.round
+        ..style = PaintingStyle.stroke;
       canvas.drawArc(
-        Rect.fromCircle(center: Offset(cx, mouthY - 2 * u), radius: 8 * u),
+        Rect.fromCircle(center: Offset(cx, mouthY - 2 * u), radius: 8.5 * u),
         0.15 * math.pi,
         0.7 * math.pi,
         false,
         mouthPaint,
       );
     } else {
-      // Small smile.
+      // Small warm smile.
+      final Paint mouthPaint = Paint()
+        ..color = faceColor
+        ..strokeWidth = 2.4 * u
+        ..strokeCap = StrokeCap.round
+        ..style = PaintingStyle.stroke;
       canvas.drawArc(
-        Rect.fromCircle(center: Offset(cx, mouthY - 3 * u), radius: 6 * u),
+        Rect.fromCircle(center: Offset(cx, mouthY - 3 * u), radius: 6.5 * u),
         0.2 * math.pi,
         0.6 * math.pi,
         false,
@@ -481,46 +461,6 @@ class _MascotPainter extends CustomPainter {
     }
 
     canvas.restore(); // end face parallax
-
-    // --- Thinking: 3 small thought dots rising ----------------------------
-    if (state == MascotState.thinking) {
-      for (int i = 0; i < 3; i++) {
-        final double phase = (dotsTime + i / 3.0) % 1.0;
-        final double dotY = h * 0.30 - phase * 14 * u;
-        final double dotX = cx + 20 * u + i * 2 * u;
-        final double alpha = phase < 0.7 ? 0.9 : 0.9 * (1.0 - phase) / 0.3;
-        canvas.drawCircle(
-          Offset(dotX, dotY),
-          (2.0 + i * 0.7) * u,
-          // alpha is already in the 0.0 to 0.9 range by construction.
-          Paint()..color = accent.withValues(alpha: alpha),
-        );
-      }
-    }
-
-    // --- Speaking: 2-3 animated sound arcs --------------------------------
-    if (state == MascotState.speaking) {
-      final Paint arcPaint = Paint()
-        ..color = accent
-        ..strokeWidth = 2.2 * u
-        ..strokeCap = StrokeCap.round
-        ..style = PaintingStyle.stroke;
-      for (int i = 0; i < 3; i++) {
-        final double phase = (speakTime + i / 3.0) % 1.0;
-        final double radius = (10.0 + phase * 10.0) * u;
-        canvas.drawArc(
-          Rect.fromCircle(
-            center: Offset(cx + bodyWidth / 2 + 4 * u, h * 0.52),
-            radius: radius,
-          ),
-          -0.9,
-          1.8,
-          false,
-          arcPaint..color = accent.withValues(alpha: (1.0 - phase) * 0.9),
-        );
-      }
-    }
-
     canvas.restore();
   }
 
@@ -534,7 +474,6 @@ class _MascotPainter extends CustomPainter {
         waveAmount != oldDelegate.waveAmount ||
         tiltX != oldDelegate.tiltX ||
         tiltY != oldDelegate.tiltY ||
-        dotsTime != oldDelegate.dotsTime ||
         speakTime != oldDelegate.speakTime ||
         isDark != oldDelegate.isDark;
   }

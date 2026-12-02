@@ -20,7 +20,7 @@ class _NotificationItem {
     required this.unread,
   });
 
-  final IconData icon;
+  final AppIconKind icon;
   final String title;
   final String body;
   final String time;
@@ -124,14 +124,15 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
                   leading: Stack(
                     children: <Widget>[
                       Container(
-                        width: 44,
-                        height: 44,
+                        width: 52,
+                        height: 52,
                         decoration: BoxDecoration(
                           color: theme.colorScheme.primary.withValues(alpha: 0.08),
                           borderRadius: BorderRadius.circular(DesignTokens.radiusMd),
                         ),
-                        child: Icon(
+                        child: AppIcon(
                           item.icon,
+                          size: 26,
                           color: theme.colorScheme.primary,
                         ),
                       ),

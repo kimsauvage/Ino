@@ -78,13 +78,14 @@ enum AppIconKind {
 
 /// A single custom icon, drawn with [CustomPainter].
 ///
-/// Example: `AppIcon(AppIconKind.chat, size: 22)`.
+/// Example: `AppIcon(AppIconKind.chat, size: 26)`.
 /// Color defaults to the ambient [IconTheme] color.
+/// Default size is 26 — icons must read clearly at a glance.
 class AppIcon extends StatelessWidget {
   const AppIcon(
     this.kind, {
     super.key,
-    this.size = 22,
+    this.size = 26,
     this.color,
   });
 

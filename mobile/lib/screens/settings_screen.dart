@@ -146,7 +146,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
 
   Widget _sectionTitle(BuildContext context, String title) {
     return Padding(
-      padding: const EdgeInsets.fromLTRB(16, 20, 16, 4),
+      padding: const EdgeInsets.fromLTRB(20, 28, 20, 8),
       child: Text(
         title.toUpperCase(),
         style: Theme.of(context).textTheme.bodySmall?.copyWith(
@@ -168,7 +168,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
       leading: AppIcon(icon, color: iconColor),
       title: Text(title),
       subtitle: subtitle == null ? null : Text(subtitle),
-      trailing: const AppIcon(AppIconKind.chevronRight),
+      trailing: const AppIcon(AppIconKind.chevronRight, size: 22),
       onTap: onTap,
     );
   }
@@ -184,11 +184,11 @@ class _SettingsScreenState extends State<SettingsScreen> {
       body: ListView(
         children: <Widget>[
           Padding(
-            padding: const EdgeInsets.fromLTRB(16, 16, 16, 4),
+            padding: const EdgeInsets.fromLTRB(20, 20, 20, 8),
             child: Row(
               children: <Widget>[
-                const AgentAvatar(size: 48),
-                const SizedBox(width: 12),
+                const AgentAvatar(size: 56),
+                const SizedBox(width: 16),
                 Expanded(
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
@@ -293,7 +293,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
             ),
             onTap: _confirmSignOut,
           ),
-          const SizedBox(height: 24),
+          const SizedBox(height: 32),
         ],
       ),
     );

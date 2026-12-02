@@ -53,7 +53,7 @@ class HelpScreen extends StatelessWidget {
         title: Text('Help & support', style: theme.textTheme.titleLarge),
       ),
       body: ListView(
-        padding: const EdgeInsets.all(16),
+        padding: const EdgeInsets.all(20),
         children: <Widget>[
           Text(
             'Frequently asked questions',
@@ -66,7 +66,7 @@ class HelpScreen extends StatelessWidget {
                 title: Text(faq.question),
                 children: <Widget>[
                   Padding(
-                    padding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
+                    padding: const EdgeInsets.fromLTRB(20, 0, 20, 20),
                     child: Text(
                       faq.answer,
                       style: theme.textTheme.bodyMedium,
@@ -79,7 +79,7 @@ class HelpScreen extends StatelessWidget {
           const SizedBox(height: 20),
           Card(
             child: Padding(
-              padding: const EdgeInsets.all(16),
+              padding: const EdgeInsets.all(20),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: <Widget>[

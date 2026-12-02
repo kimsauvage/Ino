@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../theme/app_theme.dart';
+import '../widgets/app_icons.dart';
 
 /// Subscription: Free vs Pro plans (mock checkout).
 class SubscriptionScreen extends StatelessWidget {
@@ -9,15 +10,15 @@ class SubscriptionScreen extends StatelessWidget {
   Widget _featureRow(BuildContext context, String text, {bool included = true}) {
     final theme = Theme.of(context);
     return Padding(
-      padding: const EdgeInsets.symmetric(vertical: 4),
+      padding: const EdgeInsets.symmetric(vertical: 8),
       child: Row(
         children: <Widget>[
-          Icon(
+          AppIcon(
             included ? AppIconKind.checkCircle : AppIconKind.close,
-            size: 20,
+            size: 24,
             color: included ? DesignTokens.success : DesignTokens.error,
           ),
-          const SizedBox(width: 10),
+          const SizedBox(width: 12),
           Expanded(
             child: Text(text, style: theme.textTheme.bodyMedium),
           ),
@@ -130,7 +131,7 @@ class SubscriptionScreen extends StatelessWidget {
         title: Text('Subscription', style: theme.textTheme.titleLarge),
       ),
       body: ListView(
-        padding: const EdgeInsets.all(16),
+        padding: const EdgeInsets.all(20),
         children: <Widget>[
           _planCard(
             context,

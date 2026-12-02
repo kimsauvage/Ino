@@ -19,7 +19,7 @@ class FilesScreen extends StatelessWidget {
     (name: 'Voice note — plan.m4a', kind: 'audio', size: '1.1 MB', date: 'Last week'),
   ];
 
-  IconData _iconFor(String kind) {
+  AppIconKind _iconFor(String kind) {
     switch (kind) {
       case 'pdf':
         return AppIconKind.pdf;
@@ -69,14 +69,15 @@ class FilesScreen extends StatelessWidget {
           final file = _files[index];
           return ListTile(
             leading: Container(
-              width: 44,
-              height: 44,
+              width: 52,
+              height: 52,
               decoration: BoxDecoration(
                 color: theme.colorScheme.primary.withValues(alpha: 0.08),
                 borderRadius: BorderRadius.circular(DesignTokens.radiusMd),
               ),
-              child: Icon(
+              child: AppIcon(
                 _iconFor(file.kind),
+                size: 26,
                 color: theme.colorScheme.primary,
               ),
             ),

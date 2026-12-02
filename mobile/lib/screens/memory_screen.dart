@@ -71,7 +71,7 @@ class _MemoryScreenState extends State<MemoryScreen> {
       body: Column(
         children: <Widget>[
           Padding(
-            padding: const EdgeInsets.fromLTRB(16, 12, 16, 4),
+            padding: const EdgeInsets.fromLTRB(20, 16, 20, 8),
             child: Text(
               'Ino uses these saved facts to personalize answers. '
               'Delete anything you do not want it to remember.',
@@ -134,8 +134,8 @@ class _MemoryScreenState extends State<MemoryScreen> {
                         },
                         child: ListTile(
                           leading: Container(
-                            width: 44,
-                            height: 44,
+                            width: 52,
+                            height: 52,
                             decoration: BoxDecoration(
                               color: theme.colorScheme.primary.withValues(alpha: 0.08),
                               borderRadius:

@@ -41,7 +41,7 @@ class AppearanceScreen extends StatelessWidget {
         title: Text('Appearance', style: theme.textTheme.titleLarge),
       ),
       body: ListView(
-        padding: const EdgeInsets.all(16),
+        padding: const EdgeInsets.all(20),
         children: <Widget>[
           Text('Theme', style: theme.textTheme.titleMedium),
           const SizedBox(height: 8),
@@ -131,7 +131,7 @@ class AppearanceScreen extends StatelessWidget {
           const SizedBox(height: 8),
           Card(
             child: Padding(
-              padding: const EdgeInsets.all(16),
+              padding: const EdgeInsets.all(20),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: <Widget>[

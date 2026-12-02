@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../theme/app_theme.dart';
+import '../widgets/app_icons.dart';
 
 /// Tools & integrations the agent can use (mock toggles).
 class ToolsScreen extends StatefulWidget {
@@ -18,7 +19,7 @@ class _Tool {
     required this.enabled,
   });
 
-  final IconData icon;
+  final AppIconKind icon;
   final String name;
   final String description;
   bool enabled;
@@ -87,7 +88,7 @@ class _ToolsScreenState extends State<ToolsScreen> {
       body: ListView(
         children: <Widget>[
           Padding(
-            padding: const EdgeInsets.fromLTRB(16, 12, 16, 4),
+            padding: const EdgeInsets.fromLTRB(20, 16, 20, 8),
             child: Text(
               'Turn tools on or off. Ino only uses the tools you enable.',
               style: theme.textTheme.bodySmall,
@@ -96,13 +97,13 @@ class _ToolsScreenState extends State<ToolsScreen> {
           ..._tools.map((tool) {
             return SwitchListTile(
               secondary: Container(
-                width: 44,
-                height: 44,
+                width: 52,
+                height: 52,
                 decoration: BoxDecoration(
                   color: theme.colorScheme.primary.withValues(alpha: 0.08),
                   borderRadius: BorderRadius.circular(DesignTokens.radiusMd),
                 ),
-                child: Icon(tool.icon, color: theme.colorScheme.primary),
+                child: AppIcon(tool.icon, size: 26, color: theme.colorScheme.primary),
               ),
               title: Text(tool.name),
               subtitle: Text(tool.description),
@@ -110,9 +111,9 @@ class _ToolsScreenState extends State<ToolsScreen> {
               onChanged: (value) => setState(() => tool.enabled = value),
             );
           }),
-          const SizedBox(height: 16),
+          const SizedBox(height: 24),
           Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 16),
+            padding: const EdgeInsets.symmetric(horizontal: 20),
             child: Text(
               'Tool settings are stored on this device only in this template.',
               textAlign: TextAlign.center,

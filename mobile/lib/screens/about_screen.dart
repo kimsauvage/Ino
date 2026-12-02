@@ -37,7 +37,7 @@ class AboutScreen extends StatelessWidget {
         title: Text('About', style: theme.textTheme.titleLarge),
       ),
       body: ListView(
-        padding: const EdgeInsets.all(16),
+        padding: const EdgeInsets.all(20),
         children: <Widget>[
           Center(
             child: Column(
@@ -66,7 +66,7 @@ class AboutScreen extends StatelessWidget {
           const SizedBox(height: 20),
           Card(
             child: Padding(
-              padding: const EdgeInsets.all(16),
+              padding: const EdgeInsets.all(20),
               child: Text(
                 'Ino is your AI agent: chat, plan, write and create in one '
                 'place. This build is a UI template — the chat runs on a '

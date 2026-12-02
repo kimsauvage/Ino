@@ -384,20 +384,23 @@ class _MainShellState extends State<MainShell> {
       bottomNavigationBar: BottomNavigationBar(
         currentIndex: _currentIndex,
         onTap: (index) => setState(() => _currentIndex = index),
+        iconSize: 28,
+        selectedFontSize: 12,
+        unselectedFontSize: 12,
         items: const <BottomNavigationBarItem>[
           BottomNavigationBarItem(
-            icon: AppIcon(AppIconKind.chat),
-            activeIcon: AppIcon(AppIconKind.chatFilled),
+            icon: AppIcon(AppIconKind.chat, size: 28),
+            activeIcon: AppIcon(AppIconKind.chatFilled, size: 28),
             label: 'Chats',
           ),
           BottomNavigationBarItem(
-            icon: AppIcon(AppIconKind.robot),
-            activeIcon: AppIcon(AppIconKind.robot),
+            icon: AppIcon(AppIconKind.robot, size: 28),
+            activeIcon: AppIcon(AppIconKind.robot, size: 28),
             label: 'Agent',
           ),
           BottomNavigationBarItem(
-            icon: AppIcon(AppIconKind.settings),
-            activeIcon: AppIcon(AppIconKind.settings),
+            icon: AppIcon(AppIconKind.settings, size: 28),
+            activeIcon: AppIcon(AppIconKind.settings, size: 28),
             label: 'Settings',
           ),
         ],

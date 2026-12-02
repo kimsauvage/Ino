@@ -159,7 +159,7 @@ class _VoiceScreenState extends State<VoiceScreen> {
                     final isUser = line.startsWith('You:');
                     return Container(
                       margin: const EdgeInsets.only(bottom: 8),
-                      padding: const EdgeInsets.all(12),
+                      padding: const EdgeInsets.all(16),
                       decoration: BoxDecoration(
                         color: isUser
                             ? DesignTokens.ink

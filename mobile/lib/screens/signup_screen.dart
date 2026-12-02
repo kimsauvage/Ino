@@ -121,10 +121,11 @@ class _SignUpScreenState extends State<SignUpScreen> {
                     labelText: 'Password',
                     prefixIcon: const AppIcon(AppIconKind.lock),
                     suffixIcon: IconButton(
-                      icon: Icon(
+                      icon: AppIcon(
                         _obscurePassword
                             ? AppIconKind.eye
                             : AppIconKind.eyeOff,
+                        size: 26,
                       ),
                       onPressed: () => setState(
                         () => _obscurePassword = !_obscurePassword,
@@ -146,10 +147,11 @@ class _SignUpScreenState extends State<SignUpScreen> {
                     labelText: 'Confirm password',
                     prefixIcon: const AppIcon(AppIconKind.lock),
                     suffixIcon: IconButton(
-                      icon: Icon(
+                      icon: AppIcon(
                         _obscureConfirm
                             ? AppIconKind.eye
                             : AppIconKind.eyeOff,
+                        size: 26,
                       ),
                       onPressed: () => setState(
                         () => _obscureConfirm = !_obscureConfirm,

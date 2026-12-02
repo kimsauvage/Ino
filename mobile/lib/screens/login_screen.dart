@@ -112,10 +112,11 @@ class _LoginScreenState extends State<LoginScreen> {
                     labelText: 'Password',
                     prefixIcon: const AppIcon(AppIconKind.lock),
                     suffixIcon: IconButton(
-                      icon: Icon(
+                      icon: AppIcon(
                         _obscurePassword
                             ? AppIconKind.eye
                             : AppIconKind.eyeOff,
+                        size: 26,
                       ),
                       onPressed: () => setState(
                         () => _obscurePassword = !_obscurePassword,
@@ -161,7 +162,7 @@ class _LoginScreenState extends State<LoginScreen> {
                   children: <Widget>[
                     const Expanded(child: Divider()),
                     Padding(
-                      padding: const EdgeInsets.symmetric(horizontal: 12),
+                      padding: const EdgeInsets.symmetric(horizontal: 16),
                       child: Text(
                         'or continue with',
                         style: theme.textTheme.bodySmall,

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:google_fonts/google_fonts.dart';
 
 /// Ino design tokens — the single source of truth for the visual language.
 ///
@@ -64,10 +65,22 @@ class DesignTokens {
   static const double space24 = 24;
   static const double space32 = 32;
   static const double space40 = 40;
+  static const double space48 = 48;
+  static const double space56 = 56;
+  static const double space64 = 64;
 
-  /// Standard page padding.
+  /// Standard page padding: generous, 20 horizontal / 24 vertical.
   static const EdgeInsets pagePadding =
-      EdgeInsets.symmetric(horizontal: space16, vertical: space16);
+      EdgeInsets.symmetric(horizontal: space20, vertical: space24);
+
+  // ------------------------------------------------------------------
+  // Icon sizes — generous, legible at a glance. Every touch target
+  // stays >= 44pt; icons themselves are 22 (inline) to 28 (nav/appbar).
+  // ------------------------------------------------------------------
+  static const double iconInline = 22; // chevrons, inline glyphs
+  static const double iconMd = 26; // default AppIcon size
+  static const double iconLg = 28; // bottom nav, app bar actions
+  static const double iconXl = 32; // hero / empty-state icons
 
   // ------------------------------------------------------------------
   // Radii — one restrained system.
@@ -100,65 +113,72 @@ class DesignTokens {
       ];
 
   // ------------------------------------------------------------------
-  // Typography — platform system font (no network fonts), tight
-  // letter-spacing on headings, generous line height on body.
+  // Typography — Sora for display/titles (characterful, geometric,
+  // modern) + Inter for body text (neutral, highly legible).
+  // Loaded via the google_fonts package; no binary font files.
+  // Styles are getters (not const) because GoogleFonts builds them
+  // at runtime.
   // ------------------------------------------------------------------
-  static const String? fontFamily = null; // system font stack
+  /// Font family used for display and titles.
+  static String get displayFontFamily => GoogleFonts.sora().fontFamily;
 
-  static const TextStyle display = TextStyle(
-    fontSize: 32,
-    fontWeight: FontWeight.w700,
-    letterSpacing: -0.5,
-    height: 1.15,
-  );
-  static const TextStyle headline = TextStyle(
-    fontSize: 24,
-    fontWeight: FontWeight.w700,
-    letterSpacing: -0.5,
-    height: 1.2,
-  );
-  static const TextStyle titleLarge = TextStyle(
-    fontSize: 20,
-    fontWeight: FontWeight.w700,
-    letterSpacing: -0.25,
-    height: 1.25,
-  );
-  static const TextStyle titleMedium = TextStyle(
-    fontSize: 16,
-    fontWeight: FontWeight.w600,
-    letterSpacing: -0.1,
-    height: 1.35,
-  );
-  static const TextStyle titleSmall = TextStyle(
-    fontSize: 14,
-    fontWeight: FontWeight.w600,
-    letterSpacing: -0.05,
-    height: 1.35,
-  );
-  static const TextStyle body = TextStyle(
-    fontSize: 15,
-    fontWeight: FontWeight.w400,
-    letterSpacing: 0,
-    height: 1.5,
-  );
-  static const TextStyle bodySmall = TextStyle(
-    fontSize: 13,
-    fontWeight: FontWeight.w400,
-    letterSpacing: 0,
-    height: 1.45,
-  );
-  static const TextStyle caption = TextStyle(
-    fontSize: 11,
-    fontWeight: FontWeight.w500,
-    letterSpacing: 0.4,
-    height: 1.3,
-  );
-  static const TextStyle label = TextStyle(
-    fontSize: 13,
-    fontWeight: FontWeight.w600,
-    letterSpacing: 0.1,
-    height: 1.3,
-  );
+  /// Font family used for body text, labels and captions.
+  static String get bodyFontFamily => GoogleFonts.inter().fontFamily;
+
+  static TextStyle get display => GoogleFonts.sora(
+        fontSize: 34,
+        fontWeight: FontWeight.w700,
+        letterSpacing: -0.6,
+        height: 1.12,
+      );
+  static TextStyle get headline => GoogleFonts.sora(
+        fontSize: 26,
+        fontWeight: FontWeight.w700,
+        letterSpacing: -0.5,
+        height: 1.2,
+      );
+  static TextStyle get titleLarge => GoogleFonts.sora(
+        fontSize: 21,
+        fontWeight: FontWeight.w700,
+        letterSpacing: -0.3,
+        height: 1.25,
+      );
+  static TextStyle get titleMedium => GoogleFonts.sora(
+        fontSize: 17,
+        fontWeight: FontWeight.w600,
+        letterSpacing: -0.15,
+        height: 1.35,
+      );
+  static TextStyle get titleSmall => GoogleFonts.inter(
+        fontSize: 15,
+        fontWeight: FontWeight.w600,
+        letterSpacing: 0,
+        height: 1.35,
+      );
+  static TextStyle get body => GoogleFonts.inter(
+        fontSize: 16,
+        fontWeight: FontWeight.w400,
+        letterSpacing: 0,
+        height: 1.55,
+      );
+  static TextStyle get bodySmall => GoogleFonts.inter(
+        fontSize: 14,
+        fontWeight: FontWeight.w400,
+        letterSpacing: 0,
+        height: 1.5,
+      );
+  static TextStyle get caption => GoogleFonts.inter(
+        fontSize: 12,
+        fontWeight: FontWeight.w600,
+        letterSpacing: 0.4,
+        height: 1.3,
+      );
+  static TextStyle get label => GoogleFonts.inter(
+        fontSize: 14,
+        fontWeight: FontWeight.w600,
+        letterSpacing: 0.1,
+        height: 1.35,
+      );
 
   // ------------------------------------------------------------------
   // Motion — short, calm, consistent.

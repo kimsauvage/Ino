@@ -26,7 +26,7 @@ class MessageBubble extends StatelessWidget {
 
     if (message.isUser) {
       return Padding(
-        padding: const EdgeInsets.symmetric(vertical: 4),
+        padding: const EdgeInsets.symmetric(vertical: 6),
         child: Row(
           mainAxisAlignment: MainAxisAlignment.end,
           crossAxisAlignment: CrossAxisAlignment.end,
@@ -37,7 +37,7 @@ class MessageBubble extends StatelessWidget {
                   maxWidth: MediaQuery.of(context).size.width * 0.78,
                 ),
                 padding:
-                    const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
+                    const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
                 decoration: const BoxDecoration(
                   color: DesignTokens.ink,
                   borderRadius: BubbleStyle.user,
@@ -47,16 +47,15 @@ class MessageBubble extends StatelessWidget {
                   children: <Widget>[
                     Text(
                       message.text,
-                      style: const TextStyle(
+                      style: DesignTokens.body.copyWith(
                         color: DesignTokens.onInk,
-                        fontSize: 15,
-                        height: 1.35,
+                        height: 1.45,
                       ),
                     ),
                     const SizedBox(height: 4),
                     Text(
                       _timeLabel(message.timestamp),
-                      style: TextStyle(
+                      style: DesignTokens.caption.copyWith(
                         color: DesignTokens.onInk.withValues(alpha: 0.65),
                         fontSize: 11,
                       ),
@@ -72,18 +71,18 @@ class MessageBubble extends StatelessWidget {
 
     // Agent message.
     return Padding(
-      padding: const EdgeInsets.symmetric(vertical: 4),
+      padding: const EdgeInsets.symmetric(vertical: 6),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: <Widget>[
-          AgentAvatar(size: 36),
-          const SizedBox(width: 8),
+          AgentAvatar(size: 40),
+          const SizedBox(width: 10),
           Flexible(
             child: Container(
               constraints: BoxConstraints(
                 maxWidth: MediaQuery.of(context).size.width * 0.78,
               ),
-              padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
+              padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
               decoration: BoxDecoration(
                 color: isDark
                     ? DesignTokens.surfaceMutedDark
@@ -95,16 +94,15 @@ class MessageBubble extends StatelessWidget {
                 children: <Widget>[
                   Text(
                     message.text,
-                    style: TextStyle(
+                    style: DesignTokens.body.copyWith(
                       color: theme.colorScheme.onSurface,
-                      fontSize: 15,
-                      height: 1.35,
+                      height: 1.45,
                     ),
                   ),
                   const SizedBox(height: 4),
                   Text(
                     _timeLabel(message.timestamp),
-                    style: TextStyle(
+                    style: DesignTokens.caption.copyWith(
                       color: theme.colorScheme.onSurface.withValues(alpha: 0.45),
                       fontSize: 11,
                     ),

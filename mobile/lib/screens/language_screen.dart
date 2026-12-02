@@ -35,7 +35,7 @@ class LanguageScreen extends StatelessWidget {
       body: ListView(
         children: <Widget>[
           Padding(
-            padding: const EdgeInsets.fromLTRB(16, 12, 16, 4),
+            padding: const EdgeInsets.fromLTRB(20, 16, 20, 8),
             child: Text(
               'The interface language. The agent can already chat '
               'in many languages.',

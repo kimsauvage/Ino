@@ -32,25 +32,34 @@ class AppTheme {
     return ThemeData(
       colorScheme: scheme,
       useMaterial3: true,
-      fontFamily: DesignTokens.fontFamily,
+      fontFamily: DesignTokens.bodyFontFamily,
       scaffoldBackgroundColor: DesignTokens.paper,
       dividerColor: DesignTokens.hairline,
-      appBarTheme: const AppBarTheme(
+      appBarTheme: AppBarTheme(
         backgroundColor: DesignTokens.paper,
         foregroundColor: DesignTokens.ink,
         elevation: 0,
         scrolledUnderElevation: 0,
         surfaceTintColor: Colors.transparent,
         centerTitle: false,
+        toolbarHeight: 64,
         titleTextStyle: DesignTokens.titleLarge,
+        iconTheme: const IconThemeData(size: DesignTokens.iconLg),
+        actionsIconTheme: const IconThemeData(size: DesignTokens.iconLg),
       ),
-      bottomNavigationBarTheme: const BottomNavigationBarThemeData(
+      bottomNavigationBarTheme: BottomNavigationBarThemeData(
         backgroundColor: DesignTokens.paper,
         selectedItemColor: DesignTokens.ink,
         unselectedItemColor: DesignTokens.inkTertiary,
         type: BottomNavigationBarType.fixed,
         elevation: 0,
         showUnselectedLabels: true,
+        selectedIconTheme:
+            const IconThemeData(size: DesignTokens.iconLg),
+        unselectedIconTheme:
+            const IconThemeData(size: DesignTokens.iconLg),
+        selectedFontSize: 12,
+        unselectedFontSize: 12,
         selectedLabelStyle: DesignTokens.caption,
         unselectedLabelStyle: DesignTokens.caption,
       ),
@@ -59,11 +68,11 @@ class AppTheme {
         indicatorColor: DesignTokens.surfaceMuted,
         iconTheme: WidgetStateProperty.resolveWith((states) {
           if (states.contains(WidgetState.selected)) {
-            return const IconThemeData(color: DesignTokens.ink, size: 22);
+            return const IconThemeData(color: DesignTokens.ink, size: DesignTokens.iconLg);
           }
           return const IconThemeData(
             color: DesignTokens.inkTertiary,
-            size: 22,
+            size: DesignTokens.iconLg,
           );
         }),
         labelTextStyle: WidgetStateProperty.resolveWith((states) {
@@ -105,8 +114,8 @@ class AppTheme {
         hintStyle: DesignTokens.body
             .copyWith(color: DesignTokens.inkTertiary),
         contentPadding: const EdgeInsets.symmetric(
-          horizontal: DesignTokens.space16,
-          vertical: DesignTokens.space12,
+          horizontal: DesignTokens.space20,
+          vertical: DesignTokens.space16,
         ),
         border: OutlineInputBorder(
           borderRadius:
@@ -138,7 +147,7 @@ class AppTheme {
           foregroundColor: DesignTokens.onInk,
           disabledBackgroundColor: DesignTokens.surfaceMuted,
           disabledForegroundColor: DesignTokens.inkTertiary,
-          minimumSize: const Size.fromHeight(52),
+          minimumSize: const Size.fromHeight(56),
           elevation: 0,
           shape: RoundedRectangleBorder(
             borderRadius:
@@ -151,7 +160,7 @@ class AppTheme {
         style: OutlinedButton.styleFrom(
           foregroundColor: DesignTokens.ink,
           side: const BorderSide(color: DesignTokens.hairline),
-          minimumSize: const Size.fromHeight(52),
+          minimumSize: const Size.fromHeight(56),
           shape: RoundedRectangleBorder(
             borderRadius:
                 BorderRadius.circular(DesignTokens.radiusPill),
@@ -215,8 +224,8 @@ class AppTheme {
         secondaryLabelStyle: DesignTokens.bodySmall
             .copyWith(color: DesignTokens.accentInk),
         padding: const EdgeInsets.symmetric(
-          horizontal: DesignTokens.space12,
-          vertical: DesignTokens.space8,
+          horizontal: DesignTokens.space16,
+          vertical: DesignTokens.space12,
         ),
         shape: RoundedRectangleBorder(
           borderRadius:
@@ -252,8 +261,8 @@ class AppTheme {
       ),
       listTileTheme: const ListTileThemeData(
         contentPadding: EdgeInsets.symmetric(
-          horizontal: DesignTokens.space16,
-          vertical: DesignTokens.space4,
+          horizontal: DesignTokens.space20,
+          vertical: DesignTokens.space8,
         ),
         iconColor: DesignTokens.inkSecondary,
       ),
@@ -326,25 +335,34 @@ class AppTheme {
     return ThemeData(
       colorScheme: scheme,
       useMaterial3: true,
-      fontFamily: DesignTokens.fontFamily,
+      fontFamily: DesignTokens.bodyFontFamily,
       scaffoldBackgroundColor: DesignTokens.paperDark,
       dividerColor: DesignTokens.hairlineDark,
-      appBarTheme: const AppBarTheme(
+      appBarTheme: AppBarTheme(
         backgroundColor: DesignTokens.paperDark,
         foregroundColor: DesignTokens.inkDark,
         elevation: 0,
         scrolledUnderElevation: 0,
         surfaceTintColor: Colors.transparent,
         centerTitle: false,
+        toolbarHeight: 64,
         titleTextStyle: DesignTokens.titleLarge,
+        iconTheme: const IconThemeData(size: DesignTokens.iconLg),
+        actionsIconTheme: const IconThemeData(size: DesignTokens.iconLg),
       ),
-      bottomNavigationBarTheme: const BottomNavigationBarThemeData(
+      bottomNavigationBarTheme: BottomNavigationBarThemeData(
         backgroundColor: DesignTokens.paperDark,
         selectedItemColor: DesignTokens.inkDark,
         unselectedItemColor: DesignTokens.inkTertiaryDark,
         type: BottomNavigationBarType.fixed,
         elevation: 0,
         showUnselectedLabels: true,
+        selectedIconTheme:
+            const IconThemeData(size: DesignTokens.iconLg),
+        unselectedIconTheme:
+            const IconThemeData(size: DesignTokens.iconLg),
+        selectedFontSize: 12,
+        unselectedFontSize: 12,
         selectedLabelStyle: DesignTokens.caption,
         unselectedLabelStyle: DesignTokens.caption,
       ),
@@ -355,12 +373,12 @@ class AppTheme {
           if (states.contains(WidgetState.selected)) {
             return const IconThemeData(
               color: DesignTokens.inkDark,
-              size: 22,
+              size: DesignTokens.iconLg,
             );
           }
           return const IconThemeData(
             color: DesignTokens.inkTertiaryDark,
-            size: 22,
+            size: DesignTokens.iconLg,
           );
         }),
         labelTextStyle: WidgetStateProperty.resolveWith((states) {
@@ -402,8 +420,8 @@ class AppTheme {
         hintStyle: DesignTokens.body
             .copyWith(color: DesignTokens.inkTertiaryDark),
         contentPadding: const EdgeInsets.symmetric(
-          horizontal: DesignTokens.space16,
-          vertical: DesignTokens.space12,
+          horizontal: DesignTokens.space20,
+          vertical: DesignTokens.space16,
         ),
         border: OutlineInputBorder(
           borderRadius:
@@ -438,7 +456,7 @@ class AppTheme {
           foregroundColor: DesignTokens.onInkDark,
           disabledBackgroundColor: DesignTokens.surfaceMutedDark,
           disabledForegroundColor: DesignTokens.inkTertiaryDark,
-          minimumSize: const Size.fromHeight(52),
+          minimumSize: const Size.fromHeight(56),
           elevation: 0,
           shape: RoundedRectangleBorder(
             borderRadius:
@@ -451,7 +469,7 @@ class AppTheme {
         style: OutlinedButton.styleFrom(
           foregroundColor: DesignTokens.inkDark,
           side: const BorderSide(color: DesignTokens.hairlineDark),
-          minimumSize: const Size.fromHeight(52),
+          minimumSize: const Size.fromHeight(56),
           shape: RoundedRectangleBorder(
             borderRadius:
                 BorderRadius.circular(DesignTokens.radiusPill),
@@ -518,8 +536,8 @@ class AppTheme {
         secondaryLabelStyle: DesignTokens.bodySmall
             .copyWith(color: accent),
         padding: const EdgeInsets.symmetric(
-          horizontal: DesignTokens.space12,
-          vertical: DesignTokens.space8,
+          horizontal: DesignTokens.space16,
+          vertical: DesignTokens.space12,
         ),
         shape: RoundedRectangleBorder(
           borderRadius:
@@ -555,8 +573,8 @@ class AppTheme {
       ),
       listTileTheme: const ListTileThemeData(
         contentPadding: EdgeInsets.symmetric(
-          horizontal: DesignTokens.space16,
-          vertical: DesignTokens.space4,
+          horizontal: DesignTokens.space20,
+          vertical: DesignTokens.space8,
         ),
         iconColor: DesignTokens.inkSecondaryDark,
       ),

@@ -72,7 +72,7 @@ class _SearchScreenState extends State<SearchScreen> {
       body: Column(
         children: <Widget>[
           Padding(
-            padding: const EdgeInsets.fromLTRB(16, 8, 16, 4),
+            padding: const EdgeInsets.fromLTRB(20, 12, 20, 8),
             child: TextField(
               controller: _controller,
               autofocus: true,
@@ -112,10 +112,11 @@ class _SearchScreenState extends State<SearchScreen> {
                             _SectionTitle(title: 'Messages'),
                             ...messages.map(
                               (hit) => ListTile(
-                                leading: Icon(
+                                leading: AppIcon(
                                   hit.message.isUser
                                       ? AppIconKind.user
                                       : AppIconKind.spark,
+                                  size: 26,
                                   color: theme.colorScheme.primary,
                                 ),
                                 title: Text(
@@ -151,7 +152,7 @@ class _SectionTitle extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: const EdgeInsets.fromLTRB(16, 16, 16, 4),
+      padding: const EdgeInsets.fromLTRB(20, 20, 20, 8),
       child: Text(
         title.toUpperCase(),
         style: Theme.of(context).textTheme.bodySmall?.copyWith(

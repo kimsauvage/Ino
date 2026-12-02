@@ -146,17 +146,22 @@ dart run flutter_launcher_icons
   one amber accent `#B07E2E` (dark: `#D9A441` on `#171310`). Muted
   semantic colors (success `#5F7D5A`, error `#B0512F`). No gradients,
   no glow, no saturated colors.
-- **Typography**: system font, tight letter-spacing on headings (−0.5),
-  display 32 / headline 24 / title 20 / 16 / body 15 / caption 11.
-- **Spacing**: strict 4/8 pt grid. **Radii**: cards 16, inputs 24,
+- **Typography**: Sora for display/titles (geometric, characterful) +
+  Inter for body/labels, via the `google_fonts` package — display 34 /
+  headline 26 / title 21 / 17 / body 16 / caption 12, tight
+  letter-spacing on titles (−0.5 to −0.6).
+- **Spacing**: strict 4/8 pt grid, generous rhythm — page padding 20×24,
+  list tiles 56 high, section gaps 24–32. **Radii**: cards 16, inputs 24,
   buttons/chips pill, bubbles 18. **Elevation**: flat; one subtle
   shadow token for floating elements only.
 - **Icons**: `AppIcon(AppIconKind.chat)` — custom-drawn, one consistent
-  outline style. Brand glyphs (Apple, Google) still use Material icons.
-- **Mascot**: `Mascot(state: MascotState.happy, size: 120)` — idle
-  breathing + blinking, Matrix4 tilt following the finger, tap = jump +
-  wave + happy expression. Used on welcome, in chat (avatar + typing),
-  on the voice screen and in empty states.
+  outline style, default size 26 (nav/app bar 28, inline 22), touch
+  targets ≥ 44 pt. Brand glyphs (Apple, Google) still use Material icons.
+- **Mascot**: `Mascot(state: MascotState.happy, size: 136)` — a soft
+  pebble character with big expressive eyes, small smile, tiny arms and
+  amber feet; idle breathing + blinking, Matrix4 tilt following the
+  finger, tap = jump + wave + happy expression. Used on welcome, in chat
+  (avatar + typing), on the voice screen and in empty states.
 - **Micro-interactions**: `Pressable` wraps every tappable element
   (scale 0.96 + spring return + faint ripple); messages enter with
   `FadeSlideIn`; screens transition with `FadeSlidePageRoute`.
@@ -189,6 +194,7 @@ dart run flutter_launcher_icons
 
 ## Dependencies
 
-Only the Flutter SDK, `cupertino_icons` and the `flutter_launcher_icons`
-dev tool. No network fonts, no heavy packages, so the template builds
-offline after `flutter pub get`.
+Only the Flutter SDK, `cupertino_icons`, `google_fonts` (Sora + Inter,
+downloaded at first run — an internet connection is needed once) and the
+`flutter_launcher_icons` dev tool. No heavy packages, so the template
+builds after `flutter pub get`.

@@ -30,7 +30,7 @@ class Composer extends StatelessWidget {
     final isDark = theme.brightness == Brightness.dark;
 
     return Container(
-      padding: const EdgeInsets.fromLTRB(12, 8, 12, 12),
+      padding: const EdgeInsets.fromLTRB(20, 12, 20, 16),
       color: theme.scaffoldBackgroundColor,
       child: SafeArea(
         top: false,
@@ -67,7 +67,7 @@ class Composer extends StatelessWidget {
                           border: InputBorder.none,
                           enabledBorder: InputBorder.none,
                           focusedBorder: InputBorder.none,
-                          contentPadding: EdgeInsets.fromLTRB(16, 12, 4, 12),
+                          contentPadding: EdgeInsets.fromLTRB(20, 16, 8, 16),
                         ),
                         onSubmitted: (_) {
                           if (sendEnabled) onSend();
@@ -84,15 +84,15 @@ class Composer extends StatelessWidget {
                 ),
               ),
             ),
-            const SizedBox(width: 8),
+            const SizedBox(width: 12),
             Pressable(
               onTap: sendEnabled ? onSend : () {},
               enabled: sendEnabled,
               borderRadius:
                   BorderRadius.circular(DesignTokens.radiusPill),
               child: Container(
-                width: 48,
-                height: 48,
+                width: 56,
+                height: 56,
                 decoration: BoxDecoration(
                   color: sendEnabled
                       ? (isDark
@@ -108,7 +108,7 @@ class Composer extends StatelessWidget {
                 child: Center(
                   child: AppIcon(
                     AppIconKind.send,
-                    size: 22,
+                    size: 26,
                     color: sendEnabled
                         ? (isDark
                             ? DesignTokens.onInkDark
