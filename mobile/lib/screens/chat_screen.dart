@@ -1,0 +1,282 @@
+import 'package:flutter/material.dart';
+
+import '../data/mock_data.dart';
+import '../models/conversation.dart';
+import '../models/message.dart';
+import '../theme/app_theme.dart';
+import '../widgets/composer.dart';
+import '../widgets/message_bubble.dart';
+import '../widgets/typing_indicator.dart';
+
+/// The core chat screen: message list, typing indicator, suggestion
+/// chips for a fresh chat, and the composer bar.
+///
+/// A local mock agent answers: after the user sends a message, a
+/// typing indicator shows, then a canned reply is appended.
+class ChatScreen extends StatefulWidget {
+  const ChatScreen({
+    super.key,
+    required this.conversation,
+    required this.onOpenAgent,
+    required this.onChanged,
+  });
+
+  final Conversation conversation;
+  final VoidCallback onOpenAgent;
+
+  /// Called after messages are added or the title changes, so the
+  /// home list can refresh.
+  final VoidCallback onChanged;
+
+  @override
+  State<ChatScreen> createState() => _ChatScreenState();
+}
+
+class _ChatScreenState extends State<ChatScreen> {
+  final TextEditingController _controller = TextEditingController();
+  final ScrollController _scrollController = ScrollController();
+  bool _isTyping = false;
+  bool _canSend = false;
+
+  Conversation get _conversation => widget.conversation;
+
+  @override
+  void initState() {
+    super.initState();
+    _controller.addListener(() {
+      final canSend = _controller.text.trim().isNotEmpty;
+      if (canSend != _canSend) {
+        setState(() => _canSend = canSend);
+      }
+    });
+  }
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    _scrollController.dispose();
+    super.dispose();
+  }
+
+  void _scrollToBottom() {
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!_scrollController.hasClients) return;
+      _scrollController.animateTo(
+        _scrollController.position.maxScrollExtent,
+        duration: const Duration(milliseconds: 300),
+        curve: Curves.easeOut,
+      );
+    });
+  }
+
+  void _sendMessage([String? presetText]) {
+    final raw = presetText ?? _controller.text;
+    final text = raw.trim();
+    if (text.isEmpty || _isTyping) return;
+
+    final now = DateTime.now();
+    setState(() {
+      _conversation.messages.add(
+        ChatMessage(
+          id: 'm-${now.millisecondsSinceEpoch}',
+          text: text,
+          role: MessageRole.user,
+          timestamp: now,
+        ),
+      );
+      if (_conversation.title == 'New chat') {
+        _conversation.title =
+            text.length > 32 ? '${text.substring(0, 32)}…' : text;
+      }
+      _conversation.updatedAt = now;
+      _controller.clear();
+      _isTyping = true;
+    });
+    widget.onChanged();
+    _scrollToBottom();
+
+    // Mock agent "thinking" delay, then a canned reply.
+    Future<void>.delayed(const Duration(milliseconds: 1200), () {
+      if (!mounted) return;
+      setState(() {
+        _conversation.messages.add(
+          ChatMessage(
+            id: 'm-${DateTime.now().millisecondsSinceEpoch}',
+            text: MockData.mockReplyFor(text),
+            role: MessageRole.agent,
+            timestamp: DateTime.now(),
+          ),
+        );
+        _conversation.updatedAt = DateTime.now();
+        _isTyping = false;
+      });
+      widget.onChanged();
+      _scrollToBottom();
+    });
+  }
+
+  void _onMicPressed() {
+    ScaffoldMessenger.of(context).showSnackBar(
+      const SnackBar(
+        content: Text('Voice input is not wired up in this template yet.'),
+        duration: Duration(seconds: 2),
+      ),
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final isEmpty = _conversation.messages.isEmpty;
+
+    return Scaffold(
+      appBar: AppBar(
+        leading: IconButton(
+          icon: const Icon(Icons.arrow_back),
+          onPressed: () => Navigator.of(context).pop(),
+        ),
+        title: Row(
+          children: <Widget>[
+            const AgentAvatar(size: 36),
+            const SizedBox(width: 10),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: <Widget>[
+                  Text(
+                    _conversation.title,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: theme.textTheme.titleMedium,
+                  ),
+                  Row(
+                    children: <Widget>[
+                      Container(
+                        width: 8,
+                        height: 8,
+                        decoration: const BoxDecoration(
+                          color: AppColors.online,
+                          shape: BoxShape.circle,
+                        ),
+                      ),
+                      const SizedBox(width: 5),
+                      Text(
+                        _isTyping ? 'Thinking…' : 'Online · AI agent',
+                        style: theme.textTheme.bodySmall,
+                      ),
+                    ],
+                  ),
+                ],
+              ),
+            ),
+          ],
+        ),
+        actions: <Widget>[
+          IconButton(
+            icon: const Icon(Icons.info_outline),
+            tooltip: 'About this agent',
+            onPressed: widget.onOpenAgent,
+          ),
+        ],
+      ),
+      body: Column(
+        children: <Widget>[
+          Expanded(
+            child: isEmpty && !_isTyping
+                ? _WelcomeEmptyState(
+                    onSuggestion: _sendMessage,
+                  )
+                : ListView.builder(
+                    controller: _scrollController,
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 12,
+                      vertical: 8,
+                    ),
+                    itemCount: _conversation.messages.length +
+                        (_isTyping ? 1 : 0),
+                    itemBuilder: (context, index) {
+                      if (_isTyping &&
+                          index == _conversation.messages.length) {
+                        return const TypingIndicator();
+                      }
+                      return MessageBubble(
+                        message: _conversation.messages[index],
+                      );
+                    },
+                  ),
+          ),
+          if (isEmpty && !_isTyping)
+            _SuggestionChips(onSuggestion: _sendMessage),
+          Composer(
+            controller: _controller,
+            onSend: () => _sendMessage(),
+            onMic: _onMicPressed,
+            sendEnabled: _canSend,
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+/// Empty-chat welcome: agent avatar, greeting and suggestion chips.
+class _WelcomeEmptyState extends StatelessWidget {
+  const _WelcomeEmptyState({required this.onSuggestion});
+
+  final void Function(String text) onSuggestion;
+
+  @override
+  Widget build(BuildContext context) {
+    return Center(
+      child: SingleChildScrollView(
+        padding: const EdgeInsets.all(24),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: <Widget>[
+            const AgentAvatar(size: 72),
+            const SizedBox(height: 16),
+            Text(
+              'Hello, I’m Ino.',
+              style: Theme.of(context).textTheme.titleLarge,
+            ),
+            const SizedBox(height: 8),
+            Text(
+              'Ask me anything — I can chat, write, plan and explain.',
+              textAlign: TextAlign.center,
+              style: Theme.of(context).textTheme.bodyMedium,
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+/// Horizontal suggestion chips shown under a fresh chat.
+class _SuggestionChips extends StatelessWidget {
+  const _SuggestionChips({required this.onSuggestion});
+
+  final void Function(String text) onSuggestion;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      alignment: Alignment.centerLeft,
+      padding: const EdgeInsets.fromLTRB(12, 4, 12, 8),
+      child: SingleChildScrollView(
+        scrollDirection: Axis.horizontal,
+        child: Row(
+          children: MockData.suggestionChips.map((chip) {
+            return Padding(
+              padding: const EdgeInsets.only(right: 8),
+              child: ActionChip(
+                label: Text(chip),
+                onPressed: () => onSuggestion(chip),
+              ),
+            );
+          }).toList(),
+        ),
+      ),
+    );
+  }
+}
