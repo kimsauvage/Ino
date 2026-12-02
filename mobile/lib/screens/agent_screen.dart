@@ -1,13 +1,24 @@
 import 'package:flutter/material.dart';
 
 import '../theme/app_theme.dart';
-import '../widgets/message_bubble.dart';
+import '../widgets/agent_avatar.dart';
 
 /// What the agent can do: capability cards + how it works.
 class AgentScreen extends StatelessWidget {
-  const AgentScreen({super.key, required this.onStartChat});
+  const AgentScreen({
+    super.key,
+    required this.onStartChat,
+    required this.onOpenPrompts,
+    required this.onOpenTools,
+  });
 
   final VoidCallback onStartChat;
+
+  /// Opens the prompt library.
+  final VoidCallback onOpenPrompts;
+
+  /// Opens the tools & integrations list.
+  final VoidCallback onOpenTools;
 
   Widget _capabilityCard(
     BuildContext context, {
@@ -182,6 +193,26 @@ class AgentScreen extends StatelessWidget {
             ElevatedButton(
               onPressed: onStartChat,
               child: const Text('Start a new chat'),
+            ),
+            const SizedBox(height: 12),
+            Row(
+              children: <Widget>[
+                Expanded(
+                  child: OutlinedButton.icon(
+                    onPressed: onOpenPrompts,
+                    icon: const Icon(Icons.bolt_outlined),
+                    label: const Text('Prompts'),
+                  ),
+                ),
+                const SizedBox(width: 12),
+                Expanded(
+                  child: OutlinedButton.icon(
+                    onPressed: onOpenTools,
+                    icon: const Icon(Icons.build_outlined),
+                    label: const Text('Tools'),
+                  ),
+                ),
+              ],
             ),
             const SizedBox(height: 8),
             Text(

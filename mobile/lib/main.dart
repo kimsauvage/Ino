@@ -2,10 +2,25 @@ import 'package:flutter/material.dart';
 
 import 'data/mock_data.dart';
 import 'models/conversation.dart';
+import 'screens/about_screen.dart';
 import 'screens/agent_screen.dart';
+import 'screens/appearance_screen.dart';
 import 'screens/chat_screen.dart';
+import 'screens/files_screen.dart';
+import 'screens/help_screen.dart';
 import 'screens/home_screen.dart';
+import 'screens/language_screen.dart';
+import 'screens/login_screen.dart';
+import 'screens/memory_screen.dart';
+import 'screens/notifications_screen.dart';
+import 'screens/profile_screen.dart';
+import 'screens/prompts_screen.dart';
+import 'screens/search_screen.dart';
 import 'screens/settings_screen.dart';
+import 'screens/signup_screen.dart';
+import 'screens/subscription_screen.dart';
+import 'screens/tools_screen.dart';
+import 'screens/voice_screen.dart';
 import 'screens/welcome_screen.dart';
 import 'theme/app_theme.dart';
 
@@ -13,8 +28,8 @@ void main() {
   runApp(const InoApp());
 }
 
-/// App root: owns the theme mode, the in-memory conversations and the
-/// welcome → main navigation.
+/// App root: owns the theme mode, the accent color, the in-memory
+/// conversations and the welcome → main navigation.
 class InoApp extends StatefulWidget {
   const InoApp({super.key});
 
@@ -25,6 +40,8 @@ class InoApp extends StatefulWidget {
 class _InoAppState extends State<InoApp> {
   final ValueNotifier<ThemeMode> _themeMode =
       ValueNotifier<ThemeMode>(ThemeMode.system);
+  final ValueNotifier<Color> _accentColor =
+      ValueNotifier<Color>(AppColors.amber);
 
   /// In-memory store for this template (replaced by a repository later).
   final List<Conversation> _conversations = MockData.sampleConversations();
@@ -34,6 +51,7 @@ class _InoAppState extends State<InoApp> {
   @override
   void dispose() {
     _themeMode.dispose();
+    _accentColor.dispose();
     super.dispose();
   }
 
@@ -41,25 +59,75 @@ class _InoAppState extends State<InoApp> {
     setState(() => _conversations.clear());
   }
 
+  void _enterApp() {
+    setState(() => _showWelcome = false);
+  }
+
+  void _signOut() {
+    setState(() => _showWelcome = true);
+  }
+
+  void _openLogin(BuildContext context) {
+    Navigator.of(context).push(
+      MaterialPageRoute<void>(
+        builder: (_) => LoginScreen(
+          onAuthenticated: () {
+            _enterApp();
+            Navigator.of(context).pop();
+          },
+          onGoToSignUp: () {
+            Navigator.of(context).pop();
+            _openSignUp(context);
+          },
+          onContinueAsGuest: () {
+            _enterApp();
+            Navigator.of(context).pop();
+          },
+        ),
+      ),
+    );
+  }
+
+  void _openSignUp(BuildContext context) {
+    Navigator.of(context).push(
+      MaterialPageRoute<void>(
+        builder: (_) => SignUpScreen(
+          onAuthenticated: () {
+            _enterApp();
+            Navigator.of(context).pop();
+          },
+          onGoToLogin: () {
+            Navigator.of(context).pop();
+            _openLogin(context);
+          },
+        ),
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
-    return ValueListenableBuilder<ThemeMode>(
-      valueListenable: _themeMode,
-      builder: (context, mode, _) {
+    return AnimatedBuilder(
+      animation: Listenable.merge(<Listenable>[_themeMode, _accentColor]),
+      builder: (context, _) {
         return MaterialApp(
           title: 'Ino',
           debugShowCheckedModeBanner: false,
-          theme: AppTheme.lightTheme,
-          darkTheme: AppTheme.darkTheme,
-          themeMode: mode,
+          theme: AppTheme.lightTheme(accent: _accentColor.value),
+          darkTheme: AppTheme.darkTheme(accent: _accentColor.value),
+          themeMode: _themeMode.value,
           home: _showWelcome
               ? WelcomeScreen(
-                  onStart: () => setState(() => _showWelcome = false),
+                  onStart: _enterApp,
+                  onSignIn: () => _openLogin(context),
+                  onSignUp: () => _openSignUp(context),
                 )
               : MainShell(
                   conversations: _conversations,
                   themeMode: _themeMode,
+                  accentColor: _accentColor,
                   onClearHistory: _clearHistory,
+                  onSignOut: _signOut,
                 ),
         );
       },
@@ -67,18 +135,23 @@ class _InoAppState extends State<InoApp> {
   }
 }
 
-/// Main shell: bottom navigation (Chats / Agent / Settings) + chat routing.
+/// Main shell: bottom navigation (Chats / Agent / Settings) + routing
+/// to every screen of the app.
 class MainShell extends StatefulWidget {
   const MainShell({
     super.key,
     required this.conversations,
     required this.themeMode,
+    required this.accentColor,
     required this.onClearHistory,
+    required this.onSignOut,
   });
 
   final List<Conversation> conversations;
   final ValueNotifier<ThemeMode> themeMode;
+  final ValueNotifier<Color> accentColor;
   final VoidCallback onClearHistory;
+  final VoidCallback onSignOut;
 
   @override
   State<MainShell> createState() => _MainShellState();
@@ -89,13 +162,15 @@ class _MainShellState extends State<MainShell> {
 
   void _refresh() => setState(() {});
 
-  void _openChat(Conversation conversation) {
+  void _openChat(Conversation conversation, {String? initialMessage}) {
     Navigator.of(context).push(
       MaterialPageRoute<void>(
         builder: (_) => ChatScreen(
           conversation: conversation,
           onOpenAgent: _openAgentScreen,
+          onOpenVoice: _openVoiceScreen,
           onChanged: _refresh,
+          initialMessage: initialMessage,
         ),
       ),
     );
@@ -104,7 +179,145 @@ class _MainShellState extends State<MainShell> {
   void _openAgentScreen() {
     Navigator.of(context).push(
       MaterialPageRoute<void>(
-        builder: (_) => AgentScreen(onStartChat: _startNewChat),
+        builder: (_) => AgentScreen(
+          onStartChat: _startNewChat,
+          onOpenPrompts: _openPromptsScreen,
+          onOpenTools: _openToolsScreen,
+        ),
+      ),
+    );
+  }
+
+  void _openVoiceScreen() {
+    Navigator.of(context).push(
+      MaterialPageRoute<void>(
+        builder: (_) => const VoiceScreen(),
+      ),
+    );
+  }
+
+  void _openSearchScreen() {
+    Navigator.of(context).push(
+      MaterialPageRoute<void>(
+        builder: (_) => SearchScreen(
+          conversations: widget.conversations,
+          onOpenConversation: (conversation) {
+            Navigator.of(context).pop();
+            _openChat(conversation);
+          },
+        ),
+      ),
+    );
+  }
+
+  void _openFilesScreen() {
+    Navigator.of(context).push(
+      MaterialPageRoute<void>(
+        builder: (_) => const FilesScreen(),
+      ),
+    );
+  }
+
+  void _openToolsScreen() {
+    Navigator.of(context).push(
+      MaterialPageRoute<void>(
+        builder: (_) => const ToolsScreen(),
+      ),
+    );
+  }
+
+  void _openPromptsScreen() {
+    Navigator.of(context).push(
+      MaterialPageRoute<void>(
+        builder: (_) => PromptsScreen(
+          onUsePrompt: (prompt) {
+            Navigator.of(context).pop();
+            _startChatWithPrompt(prompt);
+          },
+        ),
+      ),
+    );
+  }
+
+  void _openProfileScreen() {
+    Navigator.of(context).push(
+      MaterialPageRoute<void>(
+        builder: (_) => ProfileScreen(
+          conversations: widget.conversations,
+          onSignOut: widget.onSignOut,
+          onOpenSubscription: _openSubscriptionScreen,
+        ),
+      ),
+    );
+  }
+
+  void _openAppearanceScreen() {
+    Navigator.of(context).push(
+      MaterialPageRoute<void>(
+        builder: (_) => AppearanceScreen(
+          themeMode: widget.themeMode,
+          accentColor: widget.accentColor,
+          onAccentChanged: (color) => widget.accentColor.value = color,
+        ),
+      ),
+    );
+  }
+
+  void _openLanguageScreen(
+    String current,
+    ValueChanged<String> onSelected,
+  ) {
+    Navigator.of(context).push(
+      MaterialPageRoute<void>(
+        builder: (_) => LanguageScreen(
+          current: current,
+          onSelected: (language) {
+            onSelected(language);
+            ScaffoldMessenger.of(context).showSnackBar(
+              SnackBar(content: Text('Language set to $language (local only).')),
+            );
+          },
+        ),
+      ),
+    );
+  }
+
+  void _openNotificationsScreen() {
+    Navigator.of(context).push(
+      MaterialPageRoute<void>(
+        builder: (_) => const NotificationsScreen(),
+      ),
+    );
+  }
+
+  void _openMemoryScreen() {
+    Navigator.of(context).push(
+      MaterialPageRoute<void>(
+        builder: (_) => const MemoryScreen(),
+      ),
+    );
+  }
+
+  void _openSubscriptionScreen() {
+    Navigator.of(context).push(
+      MaterialPageRoute<void>(
+        builder: (_) => const SubscriptionScreen(),
+      ),
+    );
+  }
+
+  void _openHelpScreen() {
+    Navigator.of(context).push(
+      MaterialPageRoute<void>(
+        builder: (_) => const HelpScreen(),
+      ),
+    );
+  }
+
+  void _openAboutScreen() {
+    Navigator.of(context).push(
+      MaterialPageRoute<void>(
+        builder: (_) => const AboutScreen(),
       ),
     );
   }
@@ -119,6 +332,16 @@ class _MainShellState extends State<MainShell> {
     _openChat(conversation);
   }
 
+  void _startChatWithPrompt(String prompt) {
+    final conversation = Conversation(
+      id: 'c-${DateTime.now().millisecondsSinceEpoch}',
+      title: 'New chat',
+      updatedAt: DateTime.now(),
+    );
+    setState(() => widget.conversations.insert(0, conversation));
+    _openChat(conversation, initialMessage: prompt);
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -127,13 +350,28 @@ class _MainShellState extends State<MainShell> {
         children: <Widget>[
           HomeScreen(
             conversations: widget.conversations,
-            onOpenConversation: _openChat,
+            onOpenConversation: (conversation) => _openChat(conversation),
             onNewChat: _startNewChat,
+            onOpenSearch: _openSearchScreen,
+            onOpenFiles: _openFilesScreen,
           ),
-          AgentScreen(onStartChat: _startNewChat),
+          AgentScreen(
+            onStartChat: _startNewChat,
+            onOpenPrompts: _openPromptsScreen,
+            onOpenTools: _openToolsScreen,
+          ),
           SettingsScreen(
-            themeMode: widget.themeMode,
             onClearHistory: widget.onClearHistory,
+            onSignOut: widget.onSignOut,
+            onOpenProfile: _openProfileScreen,
+            onOpenAppearance: _openAppearanceScreen,
+            onOpenLanguage: _openLanguageScreen,
+            onOpenNotifications: _openNotificationsScreen,
+            onOpenMemory: _openMemoryScreen,
+            onOpenTools: _openToolsScreen,
+            onOpenSubscription: _openSubscriptionScreen,
+            onOpenHelp: _openHelpScreen,
+            onOpenAbout: _openAboutScreen,
           ),
         ],
       ),

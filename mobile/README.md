@@ -11,11 +11,26 @@ chat-first, with light and dark themes and a deep navy + warm amber accent.
 
 | Screen | File | What it shows |
 |---|---|---|
-| Welcome / onboarding | `lib/screens/welcome_screen.dart` | Logo, tagline, feature highlights, "Start chatting" |
-| Chats (home) | `lib/screens/home_screen.dart` | Search field, past conversations, "New chat" button |
-| Chat | `lib/screens/chat_screen.dart` | Message bubbles, typing indicator, suggestion chips, composer (text + mic + send) |
-| Agent | `lib/screens/agent_screen.dart` | Capability cards (chat, voice, files, tools), how it works |
-| Settings | `lib/screens/settings_screen.dart` | Theme (light/dark/system), language, voice, notifications, about, clear history |
+| Welcome / onboarding | `lib/screens/welcome_screen.dart` | Logo, tagline, feature highlights, sign in / create account / guest |
+| Sign in | `lib/screens/login_screen.dart` | Email + password, Google/Apple (mock), forgot password, guest |
+| Create account | `lib/screens/signup_screen.dart` | Name, email, password, confirm, validation |
+| Chats (home) | `lib/screens/home_screen.dart` | Search field, past conversations, new chat, search + files shortcuts |
+| Chat | `lib/screens/chat_screen.dart` | Message bubbles, typing indicator, suggestion chips, composer (text + mic + send), voice mode |
+| Voice | `lib/screens/voice_screen.dart` | Full-screen voice conversation: pulsing orb, waveform, transcript, end button |
+| Search | `lib/screens/search_screen.dart` | Live search across conversations and messages |
+| Files | `lib/screens/files_screen.dart` | Attachments list (PDF, image, audio…) with type icons and sizes |
+| Agent | `lib/screens/agent_screen.dart` | Agent card, capability cards, how it works, prompts + tools shortcuts |
+| Prompts | `lib/screens/prompts_screen.dart` | Prompt library grouped by category, tap to start a chat with it |
+| Tools | `lib/screens/tools_screen.dart` | Integrations list (web search, files, calendar…) with on/off toggles |
+| Profile | `lib/screens/profile_screen.dart` | User avatar, name, email, stats, edit profile, agent card, sign out |
+| Subscription | `lib/screens/subscription_screen.dart` | Free vs Pro plan cards, features, upgrade (mock) |
+| Memory | `lib/screens/memory_screen.dart` | Saved facts the agent remembers, add / delete |
+| Notifications | `lib/screens/notifications_screen.dart` | Notifications list, unread badges, mark all read |
+| Settings | `lib/screens/settings_screen.dart` | Hub: profile, subscription, appearance, language, voice, notifications, memory, tools, help, about, data, sign out |
+| Appearance | `lib/screens/appearance_screen.dart` | Theme (light/dark/system) + accent color picker with preview |
+| Language | `lib/screens/language_screen.dart` | Language picker list |
+| Help & support | `lib/screens/help_screen.dart` | FAQ accordion + contact support |
+| About | `lib/screens/about_screen.dart` | App icon, version, terms, privacy, open source licenses |
 
 Bottom navigation ties it together: **Chats / Agent / Settings**.
 
@@ -25,10 +40,15 @@ Bottom navigation ties it together: **Chats / Agent / Settings**.
 mobile/
 ├── pubspec.yaml            # name: ino_mobile, deps: flutter, cupertino_icons
 ├── README.md               # this file
+├── assets/
+│   ├── icon/
+│   │   └── app_icon.png    # 1024×1024 app icon (navy + amber)
+│   └── images/
+│       └── agent_avatar.png # agent avatar used across the app
 └── lib/
-    ├── main.dart           # entry point, theme mode, navigation shell
+    ├── main.dart           # entry point, theme + accent state, auth flow, navigation
     ├── theme/
-    │   └── app_theme.dart  # colors, light/dark themes, bubble styles
+    │   └── app_theme.dart  # colors, light/dark themes (accent parameter), bubble styles
     ├── models/
     │   ├── conversation.dart
     │   └── message.dart
@@ -36,11 +56,27 @@ mobile/
     │   └── mock_data.dart  # sample conversations + mock agent replies
     ├── screens/
     │   ├── welcome_screen.dart
+    │   ├── login_screen.dart
+    │   ├── signup_screen.dart
     │   ├── home_screen.dart
     │   ├── chat_screen.dart
+    │   ├── voice_screen.dart
+    │   ├── search_screen.dart
+    │   ├── files_screen.dart
     │   ├── agent_screen.dart
-    │   └── settings_screen.dart
+    │   ├── prompts_screen.dart
+    │   ├── tools_screen.dart
+    │   ├── profile_screen.dart
+    │   ├── subscription_screen.dart
+    │   ├── memory_screen.dart
+    │   ├── notifications_screen.dart
+    │   ├── settings_screen.dart
+    │   ├── appearance_screen.dart
+    │   ├── language_screen.dart
+    │   ├── help_screen.dart
+    │   └── about_screen.dart
     └── widgets/
+        ├── agent_avatar.dart   # asset avatar with gradient fallback
         ├── message_bubble.dart
         ├── composer.dart
         ├── conversation_tile.dart
@@ -69,6 +105,28 @@ flutter build ios      # iOS (macOS + Xcode required)
 > and they are missing, run `flutter create .` inside `mobile/` — it
 > creates the platform folders without touching `lib/`.
 
+## App icon & agent avatar
+
+- `assets/icon/app_icon.png` — 1024×1024 launcher icon source (deep navy
+  rounded square, amber chat bubble + spark, no text).
+- `assets/images/agent_avatar.png` — agent avatar shown in chat bubbles,
+  app bars, the welcome screen, the agent screen and the profile screen.
+  If the file is missing at runtime, the UI falls back to the gradient
+  spark avatar automatically.
+
+Generate the native launcher icons from the app icon:
+
+```bash
+cd mobile
+flutter pub get
+dart run flutter_launcher_icons
+```
+
+> The icon files are binary and are not pushed by the automated template
+> tooling — add `assets/icon/app_icon.png` and
+> `assets/images/agent_avatar.png` to the repo (GitHub web upload or a
+> local `git push`) before running the command above.
+
 ## What is mock vs real
 
 | Mock (template) | Real (next steps) |
@@ -76,8 +134,10 @@ flutter build ios      # iOS (macOS + Xcode required)
 | Sample conversations in `lib/data/mock_data.dart` | Repository + local DB / backend API |
 | `MockData.mockReplyFor()` canned replies | Real agent API (streaming, tools, memory) |
 | Typing indicator = fixed 1.2 s delay | Real "thinking" state from the agent |
-| Mic button shows a snackbar | Speech-to-text + text-to-speech |
-| Language / voice choices stored in memory only | Persisted with `shared_preferences` |
+| Voice screen cycles mock states | Speech-to-text + text-to-speech |
+| Sign in / sign up accept any valid input | Real auth (backend / OAuth) |
+| Language / voice / tools / memory stored in memory only | Persisted with `shared_preferences` / local DB |
+| Subscription upgrade is a dialog | StoreKit / Google Play Billing |
 | Welcome screen shown on every launch | Persist "onboarded" flag, skip after first run |
 
 ## Next steps (logic / backend)
@@ -88,11 +148,13 @@ flutter build ios      # iOS (macOS + Xcode required)
    client to the backend (see `../backend/`).
 3. **Persistence**: save conversations locally (e.g. `drift`/`hive`) and the
    onboarding + settings flags (`shared_preferences`).
-4. **Voice**: add speech-to-text and TTS packages for the mic button.
-5. **Auth**: add sign-in before the real backend is connected.
-6. **Tests**: add widget tests for the chat flow (send → typing → reply).
+4. **Voice**: wire the voice screen to real speech-to-text and TTS packages.
+5. **Auth**: connect sign-in / sign-up to the real backend.
+6. **Payments**: connect the subscription screen to the stores.
+7. **Tests**: add widget tests for the chat flow (send → typing → reply).
 
 ## Dependencies
 
-Only the Flutter SDK and `cupertino_icons`. No network fonts, no heavy
-packages, so the template builds offline after `flutter pub get`.
+Only the Flutter SDK, `cupertino_icons` and the `flutter_launcher_icons`
+dev tool. No network fonts, no heavy packages, so the template builds
+offline after `flutter pub get`.

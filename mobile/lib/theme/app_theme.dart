@@ -58,11 +58,11 @@ class AppTheme {
 
   static const String? _fontFamily = null; // default system font (no network fonts)
 
-  static ThemeData get lightTheme {
-    const scheme = ColorScheme.light(
+  static ThemeData lightTheme({Color accent = AppColors.amber}) {
+    final scheme = ColorScheme.light(
       primary: AppColors.navy,
       onPrimary: Colors.white,
-      secondary: AppColors.amber,
+      secondary: accent,
       onSecondary: AppColors.navyDark,
       surface: AppColors.lightSurface,
       onSurface: AppColors.lightText,
@@ -146,11 +146,11 @@ class AppTheme {
     );
   }
 
-  static ThemeData get darkTheme {
-    const scheme = ColorScheme.dark(
-      primary: AppColors.amber,
+  static ThemeData darkTheme({Color accent = AppColors.amber}) {
+    final scheme = ColorScheme.dark(
+      primary: accent,
       onPrimary: AppColors.navyDark,
-      secondary: AppColors.amber,
+      secondary: accent,
       onSecondary: AppColors.navyDark,
       surface: AppColors.darkSurface,
       onSurface: AppColors.darkText,
@@ -167,9 +167,9 @@ class AppTheme {
         elevation: 0,
         centerTitle: false,
       ),
-      bottomNavigationBarTheme: const BottomNavigationBarThemeData(
+      bottomNavigationBarTheme: BottomNavigationBarThemeData(
         backgroundColor: AppColors.darkSurface,
-        selectedItemColor: AppColors.amber,
+        selectedItemColor: accent,
         unselectedItemColor: AppColors.darkTextSecondary,
         type: BottomNavigationBarType.fixed,
         elevation: 8,
@@ -194,7 +194,7 @@ class AppTheme {
       ),
       elevatedButtonTheme: ElevatedButtonThemeData(
         style: ElevatedButton.styleFrom(
-          backgroundColor: AppColors.amber,
+          backgroundColor: accent,
           foregroundColor: AppColors.navyDark,
           minimumSize: const Size.fromHeight(52),
           shape: RoundedRectangleBorder(
@@ -208,7 +208,7 @@ class AppTheme {
       ),
       textButtonTheme: TextButtonThemeData(
         style: TextButton.styleFrom(
-          foregroundColor: AppColors.amber,
+          foregroundColor: accent,
           textStyle: const TextStyle(fontWeight: FontWeight.w600),
         ),
       ),

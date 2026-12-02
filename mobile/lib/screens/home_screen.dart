@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 
 import '../models/conversation.dart';
+import '../widgets/agent_avatar.dart';
 import '../widgets/conversation_tile.dart';
-import '../widgets/message_bubble.dart';
 
 /// Home / conversations list: search, past chats, "New chat" button.
 class HomeScreen extends StatefulWidget {
@@ -11,11 +11,19 @@ class HomeScreen extends StatefulWidget {
     required this.conversations,
     required this.onOpenConversation,
     required this.onNewChat,
+    required this.onOpenSearch,
+    required this.onOpenFiles,
   });
 
   final List<Conversation> conversations;
   final void Function(Conversation conversation) onOpenConversation;
   final VoidCallback onNewChat;
+
+  /// Opens the full-screen search.
+  final VoidCallback onOpenSearch;
+
+  /// Opens the files / attachments list.
+  final VoidCallback onOpenFiles;
 
   @override
   State<HomeScreen> createState() => _HomeScreenState();
@@ -55,6 +63,16 @@ class _HomeScreenState extends State<HomeScreen> {
           ],
         ),
         actions: <Widget>[
+          IconButton(
+            icon: const Icon(Icons.search),
+            tooltip: 'Search all chats',
+            onPressed: widget.onOpenSearch,
+          ),
+          IconButton(
+            icon: const Icon(Icons.folder_outlined),
+            tooltip: 'Files',
+            onPressed: widget.onOpenFiles,
+          ),
           IconButton(
             icon: const Icon(Icons.edit_outlined),
             tooltip: 'New chat',

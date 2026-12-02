@@ -1,13 +1,24 @@
 import 'package:flutter/material.dart';
 
 import '../theme/app_theme.dart';
-import '../widgets/message_bubble.dart';
+import '../widgets/agent_avatar.dart';
 
 /// First screen: logo, tagline, feature highlights, "Start chatting".
 class WelcomeScreen extends StatelessWidget {
-  const WelcomeScreen({super.key, required this.onStart});
+  const WelcomeScreen({
+    super.key,
+    required this.onStart,
+    required this.onSignIn,
+    required this.onSignUp,
+  });
 
   final VoidCallback onStart;
+
+  /// Opens the sign-in screen.
+  final VoidCallback onSignIn;
+
+  /// Opens the sign-up screen.
+  final VoidCallback onSignUp;
 
   Widget _featureRow(BuildContext context, IconData icon, String text) {
     return Padding(
@@ -82,6 +93,24 @@ class WelcomeScreen extends StatelessWidget {
               ElevatedButton(
                 onPressed: onStart,
                 child: const Text('Start chatting'),
+              ),
+              const SizedBox(height: 12),
+              Row(
+                children: <Widget>[
+                  Expanded(
+                    child: OutlinedButton(
+                      onPressed: onSignIn,
+                      child: const Text('Sign in'),
+                    ),
+                  ),
+                  const SizedBox(width: 12),
+                  Expanded(
+                    child: OutlinedButton(
+                      onPressed: onSignUp,
+                      child: const Text('Create account'),
+                    ),
+                  ),
+                ],
               ),
               const SizedBox(height: 12),
               TextButton(

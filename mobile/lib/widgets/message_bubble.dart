@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../models/message.dart';
 import '../theme/app_theme.dart';
+import 'agent_avatar.dart';
 
 /// A single chat message bubble.
 ///
@@ -75,7 +76,7 @@ class MessageBubble extends StatelessWidget {
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: <Widget>[
-          _AgentAvatar(size: 36),
+          AgentAvatar(size: 36),
           const SizedBox(width: 8),
           Flexible(
             child: Container(
@@ -113,62 +114,6 @@ class MessageBubble extends StatelessWidget {
             ),
           ),
         ],
-      ),
-    );
-  }
-}
-
-/// Round agent avatar used in bubbles and headers.
-class _AgentAvatar extends StatelessWidget {
-  const _AgentAvatar({required this.size});
-
-  final double size;
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      width: size,
-      height: size,
-      decoration: const BoxDecoration(
-        gradient: LinearGradient(
-          colors: <Color>[AppColors.navy, AppColors.navyLight],
-          begin: Alignment.topLeft,
-          end: Alignment.bottomRight,
-        ),
-        shape: BoxShape.circle,
-      ),
-      child: const Icon(
-        Icons.auto_awesome,
-        color: AppColors.amber,
-        size: 20,
-      ),
-    );
-  }
-}
-
-/// Public agent avatar for reuse in app bars and headers.
-class AgentAvatar extends StatelessWidget {
-  const AgentAvatar({super.key, this.size = 40});
-
-  final double size;
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      width: size,
-      height: size,
-      decoration: const BoxDecoration(
-        gradient: LinearGradient(
-          colors: <Color>[AppColors.navy, AppColors.navyLight],
-          begin: Alignment.topLeft,
-          end: Alignment.bottomRight,
-        ),
-        shape: BoxShape.circle,
-      ),
-      child: Icon(
-        Icons.auto_awesome,
-        color: AppColors.amber,
-        size: size * 0.55,
       ),
     );
   }

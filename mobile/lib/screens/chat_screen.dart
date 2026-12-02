@@ -4,6 +4,7 @@ import '../data/mock_data.dart';
 import '../models/conversation.dart';
 import '../models/message.dart';
 import '../theme/app_theme.dart';
+import '../widgets/agent_avatar.dart';
 import '../widgets/composer.dart';
 import '../widgets/message_bubble.dart';
 import '../widgets/typing_indicator.dart';
@@ -18,11 +19,19 @@ class ChatScreen extends StatefulWidget {
     super.key,
     required this.conversation,
     required this.onOpenAgent,
+    required this.onOpenVoice,
     required this.onChanged,
+    this.initialMessage,
   });
 
   final Conversation conversation;
   final VoidCallback onOpenAgent;
+
+  /// Opens the full-screen voice conversation.
+  final VoidCallback onOpenVoice;
+
+  /// Optional first message, sent automatically (used by the prompt library).
+  final String? initialMessage;
 
   /// Called after messages are added or the title changes, so the
   /// home list can refresh.
@@ -49,6 +58,11 @@ class _ChatScreenState extends State<ChatScreen> {
         setState(() => _canSend = canSend);
       }
     });
+    if (widget.initialMessage != null) {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        _sendMessage(widget.initialMessage);
+      });
+    }
   }
 
   @override
@@ -116,12 +130,7 @@ class _ChatScreenState extends State<ChatScreen> {
   }
 
   void _onMicPressed() {
-    ScaffoldMessenger.of(context).showSnackBar(
-      const SnackBar(
-        content: Text('Voice input is not wired up in this template yet.'),
-        duration: Duration(seconds: 2),
-      ),
-    );
+    widget.onOpenVoice();
   }
 
   @override
