@@ -1,9 +1,10 @@
 import 'package:flutter/material.dart';
 
-import '../theme/app_theme.dart';
+import '../theme/design_tokens.dart';
+import 'mascot.dart';
 
-/// Three-dot "agent is typing" indicator, shown while the mock agent
-/// is "thinking".
+/// "Agent is typing" indicator: the mascot thinking, next to a quiet
+/// bubble with three pulsing dots.
 class TypingIndicator extends StatefulWidget {
   const TypingIndicator({super.key});
 
@@ -42,10 +43,13 @@ class _TypingIndicatorState extends State<TypingIndicator>
         );
       },
       child: Container(
-        width: 8,
-        height: 8,
+        width: 7,
+        height: 7,
         decoration: BoxDecoration(
-          color: Theme.of(context).colorScheme.onSurface.withOpacity(0.55),
+          color: Theme.of(context)
+              .colorScheme
+              .onSurface
+              .withValues(alpha: 0.55),
           shape: BoxShape.circle,
         ),
       ),
@@ -55,27 +59,41 @@ class _TypingIndicatorState extends State<TypingIndicator>
   @override
   Widget build(BuildContext context) {
     final isDark = Theme.of(context).brightness == Brightness.dark;
-    return Align(
-      alignment: Alignment.centerLeft,
-      child: Container(
-        margin: const EdgeInsets.only(left: 52, top: 4, bottom: 4),
-        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
-        decoration: BoxDecoration(
-          color: isDark
-              ? AppColors.agentBubbleDark
-              : AppColors.agentBubbleLight,
-          borderRadius: BubbleStyle.agent,
-        ),
-        child: Row(
-          mainAxisSize: MainAxisSize.min,
-          children: <Widget>[
-            _dot(0.0),
-            const SizedBox(width: 5),
-            _dot(0.33),
-            const SizedBox(width: 5),
-            _dot(0.66),
-          ],
-        ),
+    return Padding(
+      padding: const EdgeInsets.symmetric(vertical: 4),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: <Widget>[
+          const Mascot(
+            state: MascotState.thinking,
+            size: 36,
+            interactive: false,
+            tiltEnabled: false,
+          ),
+          const SizedBox(width: 8),
+          Container(
+            padding: const EdgeInsets.symmetric(
+              horizontal: DesignTokens.space16,
+              vertical: DesignTokens.space12,
+            ),
+            decoration: BoxDecoration(
+              color: isDark
+                  ? DesignTokens.surfaceMutedDark
+                  : DesignTokens.surfaceMuted,
+              borderRadius: BubbleStyle.agent,
+            ),
+            child: Row(
+              mainAxisSize: MainAxisSize.min,
+              children: <Widget>[
+                _dot(0.0),
+                const SizedBox(width: 5),
+                _dot(0.33),
+                const SizedBox(width: 5),
+                _dot(0.66),
+              ],
+            ),
+          ),
+        ],
       ),
     );
   }

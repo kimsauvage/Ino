@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../widgets/app_icons.dart';
 
 /// Language picker: choose the app language (mock, local only).
 class LanguageScreen extends StatelessWidget {
@@ -45,7 +46,7 @@ class LanguageScreen extends StatelessWidget {
             final selected = language.name == current;
             return ListTile(
               leading: CircleAvatar(
-                backgroundColor: theme.colorScheme.primary.withOpacity(0.08),
+                backgroundColor: theme.colorScheme.primary.withValues(alpha: 0.08),
                 foregroundColor: theme.colorScheme.primary,
                 child: Text(
                   language.code.toUpperCase(),
@@ -58,8 +59,7 @@ class LanguageScreen extends StatelessWidget {
               title: Text(language.name),
               subtitle: Text(language.native),
               trailing: selected
-                  ? Icon(
-                      Icons.check_circle,
+                  ? AppIcon(AppIconKind.checkCircle,
                       color: theme.colorScheme.primary,
                     )
                   : null,

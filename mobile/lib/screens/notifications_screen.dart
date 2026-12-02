@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../widgets/app_icons.dart';
 
 import '../theme/app_theme.dart';
 
@@ -29,35 +30,35 @@ class _NotificationItem {
 class _NotificationsScreenState extends State<NotificationsScreen> {
   final List<_NotificationItem> _items = <_NotificationItem>[
     _NotificationItem(
-      icon: Icons.chat_bubble_outline,
+      icon: AppIconKind.chat,
       title: 'Your Lisbon plan is ready',
       body: 'Ino finished the 3-day itinerary you asked for.',
       time: '12 min ago',
       unread: true,
     ),
     _NotificationItem(
-      icon: Icons.workspace_premium_outlined,
+      icon: AppIconKind.star,
       title: 'Try Ino Pro free for 7 days',
       body: 'Priority answers, unlimited files and long-term memory.',
       time: '1 h ago',
       unread: true,
     ),
     _NotificationItem(
-      icon: Icons.mic_outlined,
+      icon: AppIconKind.mic,
       title: 'Voice mode is here',
       body: 'Talk to Ino hands-free — try it from any chat.',
       time: '3 h ago',
       unread: false,
     ),
     _NotificationItem(
-      icon: Icons.lightbulb_outline,
+      icon: AppIconKind.lightbulb,
       title: 'Prompt of the day',
       body: '"Explain quantum computing like I am 12."',
       time: 'Yesterday',
       unread: false,
     ),
     _NotificationItem(
-      icon: Icons.update_outlined,
+      icon: AppIconKind.refresh,
       title: 'Ino 1.0.0 is installed',
       body: 'Welcome to the first template build.',
       time: 'Yesterday',
@@ -97,10 +98,9 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
                 child: Column(
                   mainAxisSize: MainAxisSize.min,
                   children: <Widget>[
-                    Icon(
-                      Icons.notifications_off_outlined,
+                    AppIcon(AppIconKind.bellOff,
                       size: 56,
-                      color: theme.colorScheme.primary.withOpacity(0.4),
+                      color: theme.colorScheme.primary.withValues(alpha: 0.4),
                     ),
                     const SizedBox(height: 16),
                     Text(
@@ -116,7 +116,7 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
               separatorBuilder: (context, index) => Divider(
                 height: 1,
                 indent: 72,
-                color: Theme.of(context).dividerColor.withOpacity(0.4),
+                color: Theme.of(context).dividerColor.withValues(alpha: 0.4),
               ),
               itemBuilder: (context, index) {
                 final item = _items[index];
@@ -127,8 +127,8 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
                         width: 44,
                         height: 44,
                         decoration: BoxDecoration(
-                          color: theme.colorScheme.primary.withOpacity(0.08),
-                          borderRadius: BorderRadius.circular(AppRadius.md),
+                          color: theme.colorScheme.primary.withValues(alpha: 0.08),
+                          borderRadius: BorderRadius.circular(DesignTokens.radiusMd),
                         ),
                         child: Icon(
                           item.icon,
@@ -143,7 +143,7 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
                             width: 12,
                             height: 12,
                             decoration: BoxDecoration(
-                              color: AppColors.amber,
+                              color: DesignTokens.accent,
                               shape: BoxShape.circle,
                               border: Border.all(
                                 color: theme.scaffoldBackgroundColor,

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../widgets/app_icons.dart';
 
 import '../models/conversation.dart';
 import '../theme/app_theme.dart';
@@ -100,7 +101,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
             TextButton(
               onPressed: () => Navigator.of(context).pop(true),
               style: TextButton.styleFrom(
-                foregroundColor: AppColors.danger,
+                foregroundColor: DesignTokens.error,
               ),
               child: const Text('Sign out'),
             ),
@@ -142,7 +143,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
         title: Text('Profile', style: theme.textTheme.titleLarge),
         actions: <Widget>[
           IconButton(
-            icon: const Icon(Icons.edit_outlined),
+            icon: const AppIcon(AppIconKind.edit),
             tooltip: 'Edit profile',
             onPressed: _editProfile,
           ),
@@ -156,8 +157,8 @@ class _ProfileScreenState extends State<ProfileScreen> {
               children: <Widget>[
                 CircleAvatar(
                   radius: 44,
-                  backgroundColor: AppColors.navy,
-                  foregroundColor: AppColors.amber,
+                  backgroundColor: DesignTokens.ink,
+                  foregroundColor: DesignTokens.accent,
                   child: Text(
                     _name.isNotEmpty ? _name[0].toUpperCase() : 'A',
                     style: const TextStyle(
@@ -177,8 +178,8 @@ class _ProfileScreenState extends State<ProfileScreen> {
                     vertical: 4,
                   ),
                   decoration: BoxDecoration(
-                    color: theme.colorScheme.primary.withOpacity(0.08),
-                    borderRadius: BorderRadius.circular(AppRadius.xl),
+                    color: theme.colorScheme.primary.withValues(alpha: 0.08),
+                    borderRadius: BorderRadius.circular(DesignTokens.radiusInput),
                   ),
                   child: Text(
                     'Free plan',
@@ -230,7 +231,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                     width: 8,
                     height: 8,
                     decoration: const BoxDecoration(
-                      color: AppColors.online,
+                      color: DesignTokens.success,
                       shape: BoxShape.circle,
                     ),
                   ),
@@ -240,25 +241,24 @@ class _ProfileScreenState extends State<ProfileScreen> {
           ),
           const SizedBox(height: 20),
           ListTile(
-            leading: const Icon(Icons.workspace_premium_outlined),
+            leading: const AppIcon(AppIconKind.star),
             title: const Text('Subscription'),
             subtitle: const Text('Free plan — upgrade to Pro'),
-            trailing: const Icon(Icons.chevron_right),
+            trailing: const AppIcon(AppIconKind.chevronRight),
             onTap: widget.onOpenSubscription,
           ),
           ListTile(
-            leading: const Icon(Icons.edit_outlined),
+            leading: const AppIcon(AppIconKind.edit),
             title: const Text('Edit profile'),
             onTap: _editProfile,
           ),
           ListTile(
-            leading: const Icon(
-              Icons.logout_outlined,
-              color: AppColors.danger,
+            leading: const AppIcon(AppIconKind.logout,
+              color: DesignTokens.error,
             ),
             title: const Text(
               'Sign out',
-              style: TextStyle(color: AppColors.danger),
+              style: TextStyle(color: DesignTokens.error),
             ),
             onTap: _confirmSignOut,
           ),

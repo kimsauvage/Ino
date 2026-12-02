@@ -39,7 +39,7 @@ class MessageBubble extends StatelessWidget {
                 padding:
                     const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
                 decoration: const BoxDecoration(
-                  color: AppColors.userBubble,
+                  color: DesignTokens.ink,
                   borderRadius: BubbleStyle.user,
                 ),
                 child: Column(
@@ -48,7 +48,7 @@ class MessageBubble extends StatelessWidget {
                     Text(
                       message.text,
                       style: const TextStyle(
-                        color: AppColors.userBubbleText,
+                        color: DesignTokens.onInk,
                         fontSize: 15,
                         height: 1.35,
                       ),
@@ -57,7 +57,7 @@ class MessageBubble extends StatelessWidget {
                     Text(
                       _timeLabel(message.timestamp),
                       style: TextStyle(
-                        color: Colors.white.withOpacity(0.65),
+                        color: DesignTokens.onInk.withValues(alpha: 0.65),
                         fontSize: 11,
                       ),
                     ),
@@ -86,8 +86,8 @@ class MessageBubble extends StatelessWidget {
               padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
               decoration: BoxDecoration(
                 color: isDark
-                    ? AppColors.agentBubbleDark
-                    : AppColors.agentBubbleLight,
+                    ? DesignTokens.surfaceMutedDark
+                    : DesignTokens.surfaceMuted,
                 borderRadius: BubbleStyle.agent,
               ),
               child: Column(
@@ -105,7 +105,7 @@ class MessageBubble extends StatelessWidget {
                   Text(
                     _timeLabel(message.timestamp),
                     style: TextStyle(
-                      color: theme.colorScheme.onSurface.withOpacity(0.45),
+                      color: theme.colorScheme.onSurface.withValues(alpha: 0.45),
                       fontSize: 11,
                     ),
                   ),

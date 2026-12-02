@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../widgets/app_icons.dart';
 
 import '../widgets/agent_avatar.dart';
 
@@ -76,27 +77,27 @@ class AboutScreen extends StatelessWidget {
           ),
           const SizedBox(height: 16),
           ListTile(
-            leading: const Icon(Icons.description_outlined),
+            leading: const AppIcon(AppIconKind.file),
             title: const Text('Terms of Service'),
-            trailing: const Icon(Icons.chevron_right),
+            trailing: const AppIcon(AppIconKind.chevronRight),
             onTap: () => _showPlaceholderDialog(context, 'Terms of Service'),
           ),
           ListTile(
-            leading: const Icon(Icons.privacy_tip_outlined),
+            leading: const AppIcon(AppIconKind.shield),
             title: const Text('Privacy Policy'),
-            trailing: const Icon(Icons.chevron_right),
+            trailing: const AppIcon(AppIconKind.chevronRight),
             onTap: () => _showPlaceholderDialog(context, 'Privacy Policy'),
           ),
           ListTile(
-            leading: const Icon(Icons.code_outlined),
+            leading: const AppIcon(AppIconKind.code),
             title: const Text('Open source licenses'),
-            trailing: const Icon(Icons.chevron_right),
+            trailing: const AppIcon(AppIconKind.chevronRight),
             onTap: () => showLicensePage(context: context),
           ),
           ListTile(
-            leading: const Icon(Icons.star_outline),
+            leading: const AppIcon(AppIconKind.star),
             title: const Text('Rate Ino'),
-            trailing: const Icon(Icons.chevron_right),
+            trailing: const AppIcon(AppIconKind.chevronRight),
             onTap: () {
               ScaffoldMessenger.of(context).showSnackBar(
                 const SnackBar(

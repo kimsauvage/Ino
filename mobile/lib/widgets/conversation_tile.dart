@@ -1,9 +1,13 @@
 import 'package:flutter/material.dart';
 
 import '../models/conversation.dart';
-import '../theme/app_theme.dart';
+import '../theme/design_tokens.dart';
+import 'app_icons.dart';
+import 'pressable.dart';
 
-/// One row in the conversations list: avatar, title, preview, time.
+/// One row in the conversations list: quiet icon tile, title, preview,
+/// time. Wrapped in [Pressable] so the whole row answers the touch
+/// with a soft scale.
 class ConversationTile extends StatelessWidget {
   const ConversationTile({
     super.key,
@@ -37,37 +41,64 @@ class ConversationTile extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    final initial = conversation.title.isNotEmpty
-        ? conversation.title[0].toUpperCase()
-        : 'I';
+    final isDark = theme.brightness == Brightness.dark;
 
-    return ListTile(
+    return Pressable(
       onTap: onTap,
-      contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
-      leading: CircleAvatar(
-        radius: 24,
-        backgroundColor: AppColors.navy,
-        foregroundColor: AppColors.amber,
-        child: Text(
-          initial,
-          style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w700),
+      child: Padding(
+        padding: const EdgeInsets.symmetric(
+          horizontal: DesignTokens.space16,
+          vertical: DesignTokens.space12,
         ),
-      ),
-      title: Text(
-        conversation.title,
-        maxLines: 1,
-        overflow: TextOverflow.ellipsis,
-        style: theme.textTheme.titleMedium,
-      ),
-      subtitle: Text(
-        conversation.lastMessagePreview,
-        maxLines: 1,
-        overflow: TextOverflow.ellipsis,
-        style: theme.textTheme.bodySmall,
-      ),
-      trailing: Text(
-        _timeLabel(conversation.updatedAt),
-        style: theme.textTheme.bodySmall,
+        child: Row(
+          children: <Widget>[
+            Container(
+              width: 48,
+              height: 48,
+              decoration: BoxDecoration(
+                color: isDark
+                    ? DesignTokens.surfaceMutedDark
+                    : DesignTokens.surfaceMuted,
+                borderRadius: BorderRadius.circular(
+                  DesignTokens.radiusMd,
+                ),
+              ),
+              child: Center(
+                child: AppIcon(
+                  AppIconKind.chat,
+                  size: 22,
+                  color: theme.colorScheme.onSurfaceVariant,
+                ),
+              ),
+            ),
+            const SizedBox(width: DesignTokens.space12),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: <Widget>[
+                  Text(
+                    conversation.title,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: theme.textTheme.titleMedium,
+                  ),
+                  const SizedBox(height: DesignTokens.space2),
+                  Text(
+                    conversation.lastMessagePreview,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: theme.textTheme.bodySmall,
+                  ),
+                ],
+              ),
+            ),
+            const SizedBox(width: DesignTokens.space8),
+            Text(
+              _timeLabel(conversation.updatedAt),
+              style: theme.textTheme.bodySmall,
+            ),
+          ],
+        ),
       ),
     );
   }

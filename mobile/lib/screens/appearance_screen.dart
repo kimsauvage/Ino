@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../widgets/app_icons.dart';
 
 import '../theme/app_theme.dart';
 
@@ -19,18 +20,21 @@ class AppearanceScreen extends StatelessWidget {
 
   final ValueChanged<Color> onAccentChanged;
 
-  static const List<({Color color, String name})> _accents =
+  /// One accent only: the house amber, or plain ink for a fully
+  /// monochrome look. No rainbow of accent colours.
+  static List<({Color color, String name})> _accentOptions(bool isDark) =>
       <({Color color, String name})>[
-    (color: AppColors.amber, name: 'Amber'),
-    (color: Color(0xFF2BB3A3), name: 'Teal'),
-    (color: Color(0xFF7C6CF0), name: 'Violet'),
-    (color: Color(0xFFE56B8C), name: 'Rose'),
-    (color: Color(0xFF4A90D9), name: 'Blue'),
-  ];
+        (color: DesignTokens.accent, name: 'Amber'),
+        (
+          color: isDark ? DesignTokens.inkDark : DesignTokens.ink,
+          name: 'Ink'
+        ),
+      ];
 
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
+    final isDark = theme.brightness == Brightness.dark;
 
     return Scaffold(
       appBar: AppBar(
@@ -49,17 +53,17 @@ class AppearanceScreen extends StatelessWidget {
                   ButtonSegment<ThemeMode>(
                     value: ThemeMode.light,
                     label: Text('Light'),
-                    icon: Icon(Icons.light_mode_outlined),
+                    icon: AppIcon(AppIconKind.sun),
                   ),
                   ButtonSegment<ThemeMode>(
                     value: ThemeMode.dark,
                     label: Text('Dark'),
-                    icon: Icon(Icons.dark_mode_outlined),
+                    icon: AppIcon(AppIconKind.moon),
                   ),
                   ButtonSegment<ThemeMode>(
                     value: ThemeMode.system,
                     label: Text('System'),
-                    icon: Icon(Icons.phone_android_outlined),
+                    icon: AppIcon(AppIconKind.phone),
                   ),
                 ],
                 selected: <ThemeMode>{mode},
@@ -73,7 +77,7 @@ class AppearanceScreen extends StatelessWidget {
           Text('Accent color', style: theme.textTheme.titleMedium),
           const SizedBox(height: 8),
           Text(
-            'Applied to buttons, highlights and the selected tab.',
+            'One accent only. Amber is the house accent; Ink keeps everything monochrome.',
             style: theme.textTheme.bodySmall,
           ),
           const SizedBox(height: 12),
@@ -83,7 +87,7 @@ class AppearanceScreen extends StatelessWidget {
               return Wrap(
                 spacing: 12,
                 runSpacing: 12,
-                children: _accents.map((option) {
+                children: _accentOptions(isDark).map((option) {
                   final selected = option.color == accent;
                   return GestureDetector(
                     onTap: () => onAccentChanged(option.color),
@@ -98,23 +102,15 @@ class AppearanceScreen extends StatelessWidget {
                             border: selected
                                 ? Border.all(
                                     color: theme.colorScheme.onSurface,
-                                    width: 3,
+                                    width: 2,
                                   )
-                                : null,
-                            boxShadow: selected
-                                ? <BoxShadow>[
-                                    BoxShadow(
-                                      color: option.color.withOpacity(0.4),
-                                      blurRadius: 12,
-                                      spreadRadius: 2,
-                                    ),
-                                  ]
-                                : null,
+                                : Border.all(
+                                    color: theme.dividerColor,
+                                  ),
                           ),
                           child: selected
-                              ? const Icon(
-                                  Icons.check,
-                                  color: Colors.white,
+                              ? const AppIcon(AppIconKind.check,
+                                  color: DesignTokens.onAccent,
                                 )
                               : null,
                         ),
@@ -151,7 +147,7 @@ class AppearanceScreen extends StatelessWidget {
                         onPressed: () {},
                         style: ElevatedButton.styleFrom(
                           backgroundColor: accent,
-                          foregroundColor: Colors.white,
+                          foregroundColor: DesignTokens.onAccent,
                         ),
                         child: const Text('Sample button'),
                       );

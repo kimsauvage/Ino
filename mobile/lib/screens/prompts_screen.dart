@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../widgets/app_icons.dart';
 
 /// Prompt library: ready-made prompts grouped by category.
 ///
@@ -70,12 +71,11 @@ class PromptsScreen extends StatelessWidget {
                   child: Column(
                     children: entry.value.map((prompt) {
                       return ListTile(
-                        leading: Icon(
-                          Icons.bolt_outlined,
+                        leading: AppIcon(AppIconKind.bolt,
                           color: theme.colorScheme.primary,
                         ),
                         title: Text(prompt),
-                        trailing: const Icon(Icons.arrow_forward_ios, size: 14),
+                        trailing: const AppIcon(AppIconKind.chevronRight, size: 14),
                         onTap: () => onUsePrompt(prompt),
                       );
                     }).toList(),

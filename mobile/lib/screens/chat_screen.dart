@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../widgets/app_icons.dart';
 
 import '../data/mock_data.dart';
 import '../models/conversation.dart';
@@ -6,7 +7,9 @@ import '../models/message.dart';
 import '../theme/app_theme.dart';
 import '../widgets/agent_avatar.dart';
 import '../widgets/composer.dart';
+import '../widgets/mascot.dart';
 import '../widgets/message_bubble.dart';
+import '../widgets/pressable.dart';
 import '../widgets/typing_indicator.dart';
 
 /// The core chat screen: message list, typing indicator, suggestion
@@ -141,7 +144,7 @@ class _ChatScreenState extends State<ChatScreen> {
     return Scaffold(
       appBar: AppBar(
         leading: IconButton(
-          icon: const Icon(Icons.arrow_back),
+          icon: const AppIcon(AppIconKind.arrowBack),
           onPressed: () => Navigator.of(context).pop(),
         ),
         title: Row(
@@ -164,7 +167,7 @@ class _ChatScreenState extends State<ChatScreen> {
                         width: 8,
                         height: 8,
                         decoration: const BoxDecoration(
-                          color: AppColors.online,
+                          color: DesignTokens.success,
                           shape: BoxShape.circle,
                         ),
                       ),
@@ -182,7 +185,7 @@ class _ChatScreenState extends State<ChatScreen> {
         ),
         actions: <Widget>[
           IconButton(
-            icon: const Icon(Icons.info_outline),
+            icon: const AppIcon(AppIconKind.info),
             tooltip: 'About this agent',
             onPressed: widget.onOpenAgent,
           ),
@@ -208,8 +211,10 @@ class _ChatScreenState extends State<ChatScreen> {
                           index == _conversation.messages.length) {
                         return const TypingIndicator();
                       }
-                      return MessageBubble(
-                        message: _conversation.messages[index],
+                      final message = _conversation.messages[index];
+                      return FadeSlideIn(
+                        key: ValueKey(message.id),
+                        child: MessageBubble(message: message),
                       );
                     },
                   ),
@@ -242,7 +247,7 @@ class _WelcomeEmptyState extends StatelessWidget {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: <Widget>[
-            const AgentAvatar(size: 72),
+            const Mascot(state: MascotState.happy, size: 96),
             const SizedBox(height: 16),
             Text(
               'Hello, I’m Ino.',

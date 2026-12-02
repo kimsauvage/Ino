@@ -1,14 +1,15 @@
 import 'dart:async';
+import '../widgets/app_icons.dart';
 import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 
 import '../theme/app_theme.dart';
-import '../widgets/agent_avatar.dart';
+import '../widgets/mascot.dart';
 
 /// Full-screen voice conversation (mock).
 ///
-/// Animated pulsing orb, fake waveform, cycling states
+/// The mascot Ino, animated per state, fake waveform, cycling states
 /// (Listening → Thinking → Speaking) and mock transcript lines.
 class VoiceScreen extends StatefulWidget {
   const VoiceScreen({super.key});
@@ -19,9 +20,7 @@ class VoiceScreen extends StatefulWidget {
 
 enum _VoiceState { listening, thinking, speaking }
 
-class _VoiceScreenState extends State<VoiceScreen>
-    with SingleTickerProviderStateMixin {
-  late final AnimationController _pulseController;
+class _VoiceScreenState extends State<VoiceScreen> {
   late final Timer _stateTimer;
   late final Timer _waveTimer;
   _VoiceState _state = _VoiceState.listening;
@@ -34,10 +33,6 @@ class _VoiceScreenState extends State<VoiceScreen>
   @override
   void initState() {
     super.initState();
-    _pulseController = AnimationController(
-      vsync: this,
-      duration: const Duration(milliseconds: 1400),
-    )..repeat(reverse: true);
     _stateTimer = Timer.periodic(const Duration(seconds: 4), (_) {
       if (!mounted) return;
       setState(() {
@@ -67,10 +62,20 @@ class _VoiceScreenState extends State<VoiceScreen>
 
   @override
   void dispose() {
-    _pulseController.dispose();
     _stateTimer.cancel();
     _waveTimer.cancel();
     super.dispose();
+  }
+
+  MascotState get _mascotState {
+    switch (_state) {
+      case _VoiceState.listening:
+        return MascotState.listening;
+      case _VoiceState.thinking:
+        return MascotState.thinking;
+      case _VoiceState.speaking:
+        return MascotState.speaking;
+    }
   }
 
   String get _stateLabel {
@@ -94,7 +99,7 @@ class _VoiceScreenState extends State<VoiceScreen>
         title: Text('Voice', style: theme.textTheme.titleLarge),
         actions: <Widget>[
           IconButton(
-            icon: const Icon(Icons.more_horiz),
+            icon: const AppIcon(AppIconKind.moreHoriz),
             tooltip: 'Voice options',
             onPressed: () {
               ScaffoldMessenger.of(context).showSnackBar(
@@ -112,36 +117,7 @@ class _VoiceScreenState extends State<VoiceScreen>
           child: Column(
             children: <Widget>[
               const Spacer(),
-              ScaleTransition(
-                scale: Tween<double>(begin: 0.94, end: 1.06).animate(
-                  CurvedAnimation(
-                    parent: _pulseController,
-                    curve: Curves.easeInOut,
-                  ),
-                ),
-                child: Container(
-                  width: 180,
-                  height: 180,
-                  decoration: BoxDecoration(
-                    shape: BoxShape.circle,
-                    gradient: const LinearGradient(
-                      colors: <Color>[AppColors.navy, AppColors.navyLight],
-                      begin: Alignment.topLeft,
-                      end: Alignment.bottomRight,
-                    ),
-                    boxShadow: <BoxShadow>[
-                      BoxShadow(
-                        color: AppColors.amber.withOpacity(0.35),
-                        blurRadius: 32,
-                        spreadRadius: 4,
-                      ),
-                    ],
-                  ),
-                  child: const Center(
-                    child: AgentAvatar(size: 96),
-                  ),
-                ),
-              ),
+              Mascot(state: _mascotState, size: 180),
               const SizedBox(height: 28),
               Text(_stateLabel, style: theme.textTheme.titleLarge),
               const SizedBox(height: 8),
@@ -168,7 +144,7 @@ class _VoiceScreenState extends State<VoiceScreen>
                         width: 4,
                         height: 48 * h,
                         decoration: BoxDecoration(
-                          color: theme.colorScheme.primary.withOpacity(0.7),
+                          color: theme.colorScheme.primary.withValues(alpha: 0.7),
                           borderRadius: BorderRadius.circular(2),
                         ),
                       ),
@@ -186,17 +162,17 @@ class _VoiceScreenState extends State<VoiceScreen>
                       padding: const EdgeInsets.all(12),
                       decoration: BoxDecoration(
                         color: isUser
-                            ? AppColors.navy
+                            ? DesignTokens.ink
                             : (isDark
-                                ? AppColors.darkSurfaceMuted
-                                : AppColors.lightSurfaceMuted),
-                        borderRadius: BorderRadius.circular(AppRadius.lg),
+                                ? DesignTokens.surfaceMutedDark
+                                : DesignTokens.surfaceMuted),
+                        borderRadius: BorderRadius.circular(DesignTokens.radiusCard),
                       ),
                       child: Text(
                         line,
                         style: TextStyle(
                           color: isUser
-                              ? Colors.white
+                              ? DesignTokens.onInk
                               : theme.colorScheme.onSurface,
                         ),
                       ),
@@ -211,13 +187,13 @@ class _VoiceScreenState extends State<VoiceScreen>
                 child: ElevatedButton(
                   onPressed: () => Navigator.of(context).pop(),
                   style: ElevatedButton.styleFrom(
-                    backgroundColor: AppColors.danger,
-                    foregroundColor: Colors.white,
+                    backgroundColor: DesignTokens.error,
+                    foregroundColor: DesignTokens.onAccent,
                     padding: EdgeInsets.zero,
                     shape: const CircleBorder(),
                     minimumSize: const Size(72, 72),
                   ),
-                  child: const Icon(Icons.call_end, size: 32),
+                  child: const AppIcon(AppIconKind.phoneOff, size: 32),
                 ),
               ),
               const SizedBox(height: 8),

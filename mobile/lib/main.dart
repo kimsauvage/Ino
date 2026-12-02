@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'widgets/app_icons.dart';
+import 'widgets/transitions.dart';
 
 import 'data/mock_data.dart';
 import 'models/conversation.dart';
@@ -41,7 +43,7 @@ class _InoAppState extends State<InoApp> {
   final ValueNotifier<ThemeMode> _themeMode =
       ValueNotifier<ThemeMode>(ThemeMode.system);
   final ValueNotifier<Color> _accentColor =
-      ValueNotifier<Color>(AppColors.amber);
+      ValueNotifier<Color>(DesignTokens.accent);
 
   /// In-memory store for this template (replaced by a repository later).
   final List<Conversation> _conversations = MockData.sampleConversations();
@@ -69,8 +71,8 @@ class _InoAppState extends State<InoApp> {
 
   void _openLogin(BuildContext context) {
     Navigator.of(context).push(
-      MaterialPageRoute<void>(
-        builder: (_) => LoginScreen(
+      FadeSlidePageRoute<void>(
+        page: LoginScreen(
           onAuthenticated: () {
             _enterApp();
             Navigator.of(context).pop();
@@ -90,8 +92,8 @@ class _InoAppState extends State<InoApp> {
 
   void _openSignUp(BuildContext context) {
     Navigator.of(context).push(
-      MaterialPageRoute<void>(
-        builder: (_) => SignUpScreen(
+      FadeSlidePageRoute<void>(
+        page: SignUpScreen(
           onAuthenticated: () {
             _enterApp();
             Navigator.of(context).pop();
@@ -164,8 +166,8 @@ class _MainShellState extends State<MainShell> {
 
   void _openChat(Conversation conversation, {String? initialMessage}) {
     Navigator.of(context).push(
-      MaterialPageRoute<void>(
-        builder: (_) => ChatScreen(
+      FadeSlidePageRoute<void>(
+        page: ChatScreen(
           conversation: conversation,
           onOpenAgent: _openAgentScreen,
           onOpenVoice: _openVoiceScreen,
@@ -178,8 +180,8 @@ class _MainShellState extends State<MainShell> {
 
   void _openAgentScreen() {
     Navigator.of(context).push(
-      MaterialPageRoute<void>(
-        builder: (_) => AgentScreen(
+      FadeSlidePageRoute<void>(
+        page: AgentScreen(
           onStartChat: _startNewChat,
           onOpenPrompts: _openPromptsScreen,
           onOpenTools: _openToolsScreen,
@@ -190,16 +192,16 @@ class _MainShellState extends State<MainShell> {
 
   void _openVoiceScreen() {
     Navigator.of(context).push(
-      MaterialPageRoute<void>(
-        builder: (_) => const VoiceScreen(),
+      FadeSlidePageRoute<void>(
+        page: const VoiceScreen(),
       ),
     );
   }
 
   void _openSearchScreen() {
     Navigator.of(context).push(
-      MaterialPageRoute<void>(
-        builder: (_) => SearchScreen(
+      FadeSlidePageRoute<void>(
+        page: SearchScreen(
           conversations: widget.conversations,
           onOpenConversation: (conversation) {
             Navigator.of(context).pop();
@@ -212,24 +214,24 @@ class _MainShellState extends State<MainShell> {
 
   void _openFilesScreen() {
     Navigator.of(context).push(
-      MaterialPageRoute<void>(
-        builder: (_) => const FilesScreen(),
+      FadeSlidePageRoute<void>(
+        page: const FilesScreen(),
       ),
     );
   }
 
   void _openToolsScreen() {
     Navigator.of(context).push(
-      MaterialPageRoute<void>(
-        builder: (_) => const ToolsScreen(),
+      FadeSlidePageRoute<void>(
+        page: const ToolsScreen(),
       ),
     );
   }
 
   void _openPromptsScreen() {
     Navigator.of(context).push(
-      MaterialPageRoute<void>(
-        builder: (_) => PromptsScreen(
+      FadeSlidePageRoute<void>(
+        page: PromptsScreen(
           onUsePrompt: (prompt) {
             Navigator.of(context).pop();
             _startChatWithPrompt(prompt);
@@ -241,8 +243,8 @@ class _MainShellState extends State<MainShell> {
 
   void _openProfileScreen() {
     Navigator.of(context).push(
-      MaterialPageRoute<void>(
-        builder: (_) => ProfileScreen(
+      FadeSlidePageRoute<void>(
+        page: ProfileScreen(
           conversations: widget.conversations,
           onSignOut: widget.onSignOut,
           onOpenSubscription: _openSubscriptionScreen,
@@ -253,8 +255,8 @@ class _MainShellState extends State<MainShell> {
 
   void _openAppearanceScreen() {
     Navigator.of(context).push(
-      MaterialPageRoute<void>(
-        builder: (_) => AppearanceScreen(
+      FadeSlidePageRoute<void>(
+        page: AppearanceScreen(
           themeMode: widget.themeMode,
           accentColor: widget.accentColor,
           onAccentChanged: (color) => widget.accentColor.value = color,
@@ -268,8 +270,8 @@ class _MainShellState extends State<MainShell> {
     ValueChanged<String> onSelected,
   ) {
     Navigator.of(context).push(
-      MaterialPageRoute<void>(
-        builder: (_) => LanguageScreen(
+      FadeSlidePageRoute<void>(
+        page: LanguageScreen(
           current: current,
           onSelected: (language) {
             onSelected(language);
@@ -284,40 +286,40 @@ class _MainShellState extends State<MainShell> {
 
   void _openNotificationsScreen() {
     Navigator.of(context).push(
-      MaterialPageRoute<void>(
-        builder: (_) => const NotificationsScreen(),
+      FadeSlidePageRoute<void>(
+        page: const NotificationsScreen(),
       ),
     );
   }
 
   void _openMemoryScreen() {
     Navigator.of(context).push(
-      MaterialPageRoute<void>(
-        builder: (_) => const MemoryScreen(),
+      FadeSlidePageRoute<void>(
+        page: const MemoryScreen(),
       ),
     );
   }
 
   void _openSubscriptionScreen() {
     Navigator.of(context).push(
-      MaterialPageRoute<void>(
-        builder: (_) => const SubscriptionScreen(),
+      FadeSlidePageRoute<void>(
+        page: const SubscriptionScreen(),
       ),
     );
   }
 
   void _openHelpScreen() {
     Navigator.of(context).push(
-      MaterialPageRoute<void>(
-        builder: (_) => const HelpScreen(),
+      FadeSlidePageRoute<void>(
+        page: const HelpScreen(),
       ),
     );
   }
 
   void _openAboutScreen() {
     Navigator.of(context).push(
-      MaterialPageRoute<void>(
-        builder: (_) => const AboutScreen(),
+      FadeSlidePageRoute<void>(
+        page: const AboutScreen(),
       ),
     );
   }
@@ -354,6 +356,10 @@ class _MainShellState extends State<MainShell> {
             onNewChat: _startNewChat,
             onOpenSearch: _openSearchScreen,
             onOpenFiles: _openFilesScreen,
+            onOpenPrompts: _openPromptsScreen,
+            onOpenTools: _openToolsScreen,
+            onOpenSettings: () => setState(() => _currentIndex = 2),
+            onOpenProfile: _openProfileScreen,
           ),
           AgentScreen(
             onStartChat: _startNewChat,
@@ -380,18 +386,18 @@ class _MainShellState extends State<MainShell> {
         onTap: (index) => setState(() => _currentIndex = index),
         items: const <BottomNavigationBarItem>[
           BottomNavigationBarItem(
-            icon: Icon(Icons.chat_bubble_outline),
-            activeIcon: Icon(Icons.chat_bubble),
+            icon: AppIcon(AppIconKind.chat),
+            activeIcon: AppIcon(AppIconKind.chatFilled),
             label: 'Chats',
           ),
           BottomNavigationBarItem(
-            icon: Icon(Icons.smart_toy_outlined),
-            activeIcon: Icon(Icons.smart_toy),
+            icon: AppIcon(AppIconKind.robot),
+            activeIcon: AppIcon(AppIconKind.robot),
             label: 'Agent',
           ),
           BottomNavigationBarItem(
-            icon: Icon(Icons.settings_outlined),
-            activeIcon: Icon(Icons.settings),
+            icon: AppIcon(AppIconKind.settings),
+            activeIcon: AppIcon(AppIconKind.settings),
             label: 'Settings',
           ),
         ],

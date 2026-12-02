@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../widgets/app_icons.dart';
 
 import '../theme/app_theme.dart';
 
@@ -21,18 +22,18 @@ class FilesScreen extends StatelessWidget {
   IconData _iconFor(String kind) {
     switch (kind) {
       case 'pdf':
-        return Icons.picture_as_pdf_outlined;
+        return AppIconKind.pdf;
       case 'image':
-        return Icons.image_outlined;
+        return AppIconKind.image;
       case 'audio':
-        return Icons.audio_file_outlined;
+        return AppIconKind.audioFile;
       case 'sheet':
-        return Icons.table_chart_outlined;
+        return AppIconKind.table;
       case 'archive':
-        return Icons.archive_outlined;
+        return AppIconKind.archive;
       case 'doc':
       default:
-        return Icons.description_outlined;
+        return AppIconKind.file;
     }
   }
 
@@ -45,7 +46,7 @@ class FilesScreen extends StatelessWidget {
         title: Text('Files', style: theme.textTheme.titleLarge),
         actions: <Widget>[
           IconButton(
-            icon: const Icon(Icons.upload_outlined),
+            icon: const AppIcon(AppIconKind.upload),
             tooltip: 'Upload a file',
             onPressed: () {
               ScaffoldMessenger.of(context).showSnackBar(
@@ -62,7 +63,7 @@ class FilesScreen extends StatelessWidget {
         separatorBuilder: (context, index) => Divider(
           height: 1,
           indent: 72,
-          color: Theme.of(context).dividerColor.withOpacity(0.4),
+          color: Theme.of(context).dividerColor.withValues(alpha: 0.4),
         ),
         itemBuilder: (context, index) {
           final file = _files[index];
@@ -71,8 +72,8 @@ class FilesScreen extends StatelessWidget {
               width: 44,
               height: 44,
               decoration: BoxDecoration(
-                color: theme.colorScheme.primary.withOpacity(0.08),
-                borderRadius: BorderRadius.circular(AppRadius.md),
+                color: theme.colorScheme.primary.withValues(alpha: 0.08),
+                borderRadius: BorderRadius.circular(DesignTokens.radiusMd),
               ),
               child: Icon(
                 _iconFor(file.kind),
@@ -85,7 +86,7 @@ class FilesScreen extends StatelessWidget {
               overflow: TextOverflow.ellipsis,
             ),
             subtitle: Text('${file.size} · ${file.date}'),
-            trailing: const Icon(Icons.more_vert),
+            trailing: const AppIcon(AppIconKind.moreVert),
             onTap: () {
               ScaffoldMessenger.of(context).showSnackBar(
                 SnackBar(

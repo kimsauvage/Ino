@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../widgets/app_icons.dart';
 
 import '../models/conversation.dart';
 import '../models/message.dart';
@@ -78,11 +79,11 @@ class _SearchScreenState extends State<SearchScreen> {
               onChanged: (value) => setState(() => _query = value),
               decoration: InputDecoration(
                 hintText: 'Search chats and messages',
-                prefixIcon: const Icon(Icons.search),
+                prefixIcon: const AppIcon(AppIconKind.search),
                 suffixIcon: query.isEmpty
                     ? null
                     : IconButton(
-                        icon: const Icon(Icons.clear),
+                        icon: const AppIcon(AppIconKind.close),
                         onPressed: () {
                           _controller.clear();
                           setState(() => _query = '');
@@ -113,8 +114,8 @@ class _SearchScreenState extends State<SearchScreen> {
                               (hit) => ListTile(
                                 leading: Icon(
                                   hit.message.isUser
-                                      ? Icons.person_outline
-                                      : Icons.auto_awesome,
+                                      ? AppIconKind.user
+                                      : AppIconKind.spark,
                                   color: theme.colorScheme.primary,
                                 ),
                                 title: Text(
@@ -171,10 +172,9 @@ class _HintState extends StatelessWidget {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: <Widget>[
-            Icon(
-              Icons.search,
+            AppIcon(AppIconKind.search,
               size: 56,
-              color: Theme.of(context).colorScheme.primary.withOpacity(0.4),
+              color: Theme.of(context).colorScheme.primary.withValues(alpha: 0.4),
             ),
             const SizedBox(height: 16),
             Text(
@@ -207,10 +207,9 @@ class _NoResultsState extends StatelessWidget {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: <Widget>[
-            Icon(
-              Icons.search_off_outlined,
+            AppIcon(AppIconKind.searchOff,
               size: 56,
-              color: Theme.of(context).colorScheme.primary.withOpacity(0.4),
+              color: Theme.of(context).colorScheme.primary.withValues(alpha: 0.4),
             ),
             const SizedBox(height: 16),
             Text(

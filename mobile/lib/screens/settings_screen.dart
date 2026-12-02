@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
+import '../widgets/app_icons.dart';
 
 import '../theme/app_theme.dart';
 import '../widgets/agent_avatar.dart';
+import '../widgets/app_icons.dart';
 
 /// Settings hub: links to every screen of the app.
 ///
@@ -99,7 +101,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
             TextButton(
               onPressed: () => Navigator.of(context).pop(true),
               style: TextButton.styleFrom(
-                foregroundColor: AppColors.danger,
+                foregroundColor: DesignTokens.error,
               ),
               child: const Text('Clear'),
             ),
@@ -131,7 +133,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
             TextButton(
               onPressed: () => Navigator.of(context).pop(true),
               style: TextButton.styleFrom(
-                foregroundColor: AppColors.danger,
+                foregroundColor: DesignTokens.error,
               ),
               child: const Text('Sign out'),
             ),
@@ -156,17 +158,17 @@ class _SettingsScreenState extends State<SettingsScreen> {
   }
 
   Widget _navTile({
-    required IconData icon,
+    required AppIconKind icon,
     required String title,
     String? subtitle,
     required VoidCallback onTap,
     Color? iconColor,
   }) {
     return ListTile(
-      leading: Icon(icon, color: iconColor),
+      leading: AppIcon(icon, color: iconColor),
       title: Text(title),
       subtitle: subtitle == null ? null : Text(subtitle),
-      trailing: const Icon(Icons.chevron_right),
+      trailing: const AppIcon(AppIconKind.chevronRight),
       onTap: onTap,
     );
   }
@@ -204,26 +206,26 @@ class _SettingsScreenState extends State<SettingsScreen> {
           ),
           _sectionTitle(context, 'Account'),
           _navTile(
-            icon: Icons.person_outline,
+            icon: AppIconKind.user,
             title: 'Profile',
             subtitle: 'Name, email, stats, sign out',
             onTap: widget.onOpenProfile,
           ),
           _navTile(
-            icon: Icons.workspace_premium_outlined,
+            icon: AppIconKind.star,
             title: 'Subscription',
             subtitle: 'Free plan — upgrade to Pro',
             onTap: widget.onOpenSubscription,
           ),
           _sectionTitle(context, 'Preferences'),
           _navTile(
-            icon: Icons.palette_outlined,
+            icon: AppIconKind.palette,
             title: 'Appearance',
             subtitle: 'Theme and accent color',
             onTap: widget.onOpenAppearance,
           ),
           _navTile(
-            icon: Icons.language_outlined,
+            icon: AppIconKind.globe,
             title: 'Language',
             subtitle: _language,
             onTap: () => widget.onOpenLanguage(
@@ -232,64 +234,62 @@ class _SettingsScreenState extends State<SettingsScreen> {
             ),
           ),
           _navTile(
-            icon: Icons.record_voice_over_outlined,
+            icon: AppIconKind.waveform,
             title: 'Voice',
             subtitle: _voice,
             onTap: _pickVoice,
           ),
           _navTile(
-            icon: Icons.notifications_outlined,
+            icon: AppIconKind.bell,
             title: 'Notifications',
             subtitle: '2 unread',
             onTap: widget.onOpenNotifications,
           ),
           _sectionTitle(context, 'Agent'),
           _navTile(
-            icon: Icons.psychology_outlined,
+            icon: AppIconKind.brain,
             title: 'Memory',
             subtitle: 'What Ino remembers about you',
             onTap: widget.onOpenMemory,
           ),
           _navTile(
-            icon: Icons.build_outlined,
+            icon: AppIconKind.wrench,
             title: 'Tools',
             subtitle: 'Web search, files, calendar…',
             onTap: widget.onOpenTools,
           ),
           _sectionTitle(context, 'Support'),
           _navTile(
-            icon: Icons.help_outline,
+            icon: AppIconKind.help,
             title: 'Help & support',
             subtitle: 'FAQ and contact',
             onTap: widget.onOpenHelp,
           ),
           _navTile(
-            icon: Icons.info_outline,
+            icon: AppIconKind.info,
             title: 'About Ino',
             subtitle: 'Version 1.0.0 — UI template',
             onTap: widget.onOpenAbout,
           ),
           _sectionTitle(context, 'Data'),
           ListTile(
-            leading: const Icon(
-              Icons.delete_outline,
-              color: AppColors.danger,
+            leading: const AppIcon(AppIconKind.trash,
+              color: DesignTokens.error,
             ),
             title: const Text(
               'Clear history',
-              style: TextStyle(color: AppColors.danger),
+              style: TextStyle(color: DesignTokens.error),
             ),
             subtitle: const Text('Delete all conversations on this device'),
             onTap: _confirmClearHistory,
           ),
           ListTile(
-            leading: const Icon(
-              Icons.logout_outlined,
-              color: AppColors.danger,
+            leading: const AppIcon(AppIconKind.logout,
+              color: DesignTokens.error,
             ),
             title: const Text(
               'Sign out',
-              style: TextStyle(color: AppColors.danger),
+              style: TextStyle(color: DesignTokens.error),
             ),
             onTap: _confirmSignOut,
           ),

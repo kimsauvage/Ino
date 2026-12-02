@@ -1,10 +1,15 @@
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 
-import '../theme/app_theme.dart';
+import '../theme/design_tokens.dart';
+import 'app_icons.dart';
+import 'pressable.dart';
 
-/// Composer bar at the bottom of the chat screen:
-/// text field + mic/voice button + send button.
+/// Composer bar at the bottom of the chat screen — Muse-style:
+/// one rounded field with a hairline border, mic inside the field,
+/// and a solid ink circular send button.
+///
+/// The field grows with the text (up to 5 lines); the send button is
+/// enabled only when there is text to send.
 class Composer extends StatelessWidget {
   const Composer({
     super.key,
@@ -26,54 +31,93 @@ class Composer extends StatelessWidget {
 
     return Container(
       padding: const EdgeInsets.fromLTRB(12, 8, 12, 12),
-      decoration: BoxDecoration(
-        color: theme.scaffoldBackgroundColor,
-        border: Border(
-          top: BorderSide(
-            color: isDark ? AppColors.darkBorder : AppColors.lightBorder,
-          ),
-        ),
-      ),
+      color: theme.scaffoldBackgroundColor,
       child: SafeArea(
         top: false,
         child: Row(
           crossAxisAlignment: CrossAxisAlignment.end,
           children: <Widget>[
             Expanded(
-              child: TextField(
-                controller: controller,
-                minLines: 1,
-                maxLines: 5,
-                textCapitalization: TextCapitalization.sentences,
-                decoration: InputDecoration(
-                  hintText: 'Message Ino…',
-                  suffixIcon: IconButton(
-                    icon: const Icon(CupertinoIcons.mic),
-                    tooltip: 'Voice input',
-                    onPressed: onMic,
+              child: Container(
+                decoration: BoxDecoration(
+                  color: theme.colorScheme.surface,
+                  border: Border.all(
+                    color: isDark
+                        ? DesignTokens.hairlineDark
+                        : DesignTokens.hairline,
+                  ),
+                  borderRadius: BorderRadius.circular(
+                    DesignTokens.radiusInput,
                   ),
                 ),
-                onSubmitted: (_) {
-                  if (sendEnabled) onSend();
-                },
+                child: Row(
+                  crossAxisAlignment: CrossAxisAlignment.end,
+                  children: <Widget>[
+                    Expanded(
+                      child: TextField(
+                        controller: controller,
+                        minLines: 1,
+                        maxLines: 5,
+                        textCapitalization: TextCapitalization.sentences,
+                        style: DesignTokens.body.copyWith(
+                          color: theme.colorScheme.onSurface,
+                        ),
+                        decoration: const InputDecoration(
+                          hintText: 'Message Ino…',
+                          border: InputBorder.none,
+                          enabledBorder: InputBorder.none,
+                          focusedBorder: InputBorder.none,
+                          contentPadding: EdgeInsets.fromLTRB(16, 12, 4, 12),
+                        ),
+                        onSubmitted: (_) {
+                          if (sendEnabled) onSend();
+                        },
+                      ),
+                    ),
+                    IconButton(
+                      icon: const AppIcon(AppIconKind.mic),
+                      tooltip: 'Voice input',
+                      color: theme.colorScheme.onSurfaceVariant,
+                      onPressed: onMic,
+                    ),
+                  ],
+                ),
               ),
             ),
             const SizedBox(width: 8),
-            SizedBox(
-              width: 48,
-              height: 48,
-              child: ElevatedButton(
-                onPressed: sendEnabled ? onSend : null,
-                style: ElevatedButton.styleFrom(
-                  backgroundColor:
-                      isDark ? AppColors.amber : AppColors.navy,
-                  foregroundColor:
-                      isDark ? AppColors.navyDark : Colors.white,
-                  padding: EdgeInsets.zero,
-                  shape: const CircleBorder(),
-                  minimumSize: const Size(48, 48),
+            Pressable(
+              onTap: sendEnabled ? onSend : () {},
+              enabled: sendEnabled,
+              borderRadius:
+                  BorderRadius.circular(DesignTokens.radiusPill),
+              child: Container(
+                width: 48,
+                height: 48,
+                decoration: BoxDecoration(
+                  color: sendEnabled
+                      ? (isDark
+                          ? DesignTokens.inkDark
+                          : DesignTokens.ink)
+                      : (isDark
+                          ? DesignTokens.surfaceMutedDark
+                          : DesignTokens.surfaceMuted),
+                  shape: BoxShape.circle,
+                  boxShadow:
+                      sendEnabled ? DesignTokens.shadowFloat : null,
                 ),
-                child: const Icon(Icons.arrow_upward, size: 22),
+                child: Center(
+                  child: AppIcon(
+                    AppIconKind.send,
+                    size: 22,
+                    color: sendEnabled
+                        ? (isDark
+                            ? DesignTokens.onInkDark
+                            : DesignTokens.onInk)
+                        : (isDark
+                            ? DesignTokens.inkTertiaryDark
+                            : DesignTokens.inkTertiary),
+                  ),
+                ),
               ),
             ),
           ],

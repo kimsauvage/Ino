@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../widgets/app_icons.dart';
 
 import '../widgets/agent_avatar.dart';
 
@@ -85,7 +86,7 @@ class _SignUpScreenState extends State<SignUpScreen> {
                   textCapitalization: TextCapitalization.words,
                   decoration: const InputDecoration(
                     labelText: 'Full name',
-                    prefixIcon: Icon(Icons.person_outline),
+                    prefixIcon: AppIcon(AppIconKind.user),
                   ),
                   validator: (value) {
                     if (value == null || value.trim().isEmpty) {
@@ -100,7 +101,7 @@ class _SignUpScreenState extends State<SignUpScreen> {
                   keyboardType: TextInputType.emailAddress,
                   decoration: const InputDecoration(
                     labelText: 'Email',
-                    prefixIcon: Icon(Icons.mail_outline),
+                    prefixIcon: AppIcon(AppIconKind.mail),
                   ),
                   validator: (value) {
                     if (value == null || value.trim().isEmpty) {
@@ -118,12 +119,12 @@ class _SignUpScreenState extends State<SignUpScreen> {
                   obscureText: _obscurePassword,
                   decoration: InputDecoration(
                     labelText: 'Password',
-                    prefixIcon: const Icon(Icons.lock_outline),
+                    prefixIcon: const AppIcon(AppIconKind.lock),
                     suffixIcon: IconButton(
                       icon: Icon(
                         _obscurePassword
-                            ? Icons.visibility_outlined
-                            : Icons.visibility_off_outlined,
+                            ? AppIconKind.eye
+                            : AppIconKind.eyeOff,
                       ),
                       onPressed: () => setState(
                         () => _obscurePassword = !_obscurePassword,
@@ -143,12 +144,12 @@ class _SignUpScreenState extends State<SignUpScreen> {
                   obscureText: _obscureConfirm,
                   decoration: InputDecoration(
                     labelText: 'Confirm password',
-                    prefixIcon: const Icon(Icons.lock_outline),
+                    prefixIcon: const AppIcon(AppIconKind.lock),
                     suffixIcon: IconButton(
                       icon: Icon(
                         _obscureConfirm
-                            ? Icons.visibility_outlined
-                            : Icons.visibility_off_outlined,
+                            ? AppIconKind.eye
+                            : AppIconKind.eyeOff,
                       ),
                       onPressed: () => setState(
                         () => _obscureConfirm = !_obscureConfirm,
@@ -171,7 +172,7 @@ class _SignUpScreenState extends State<SignUpScreen> {
                           height: 20,
                           child: CircularProgressIndicator(
                             strokeWidth: 2,
-                            color: Colors.white,
+                            color: DesignTokens.onInk,
                           ),
                         )
                       : const Text('Create account'),

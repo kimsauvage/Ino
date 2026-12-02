@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../widgets/app_icons.dart';
 
 import '../theme/app_theme.dart';
 import '../widgets/agent_avatar.dart';
@@ -37,8 +38,8 @@ class AgentScreen extends StatelessWidget {
               width: 44,
               height: 44,
               decoration: BoxDecoration(
-                color: theme.colorScheme.primary.withOpacity(0.08),
-                borderRadius: BorderRadius.circular(AppRadius.md),
+                color: theme.colorScheme.primary.withValues(alpha: 0.08),
+                borderRadius: BorderRadius.circular(DesignTokens.radiusMd),
               ),
               child: Icon(icon, color: theme.colorScheme.primary),
             ),
@@ -63,8 +64,8 @@ class AgentScreen extends StatelessWidget {
         children: <Widget>[
           CircleAvatar(
             radius: 13,
-            backgroundColor: AppColors.amber,
-            foregroundColor: AppColors.navyDark,
+            backgroundColor: DesignTokens.accent,
+            foregroundColor: DesignTokens.ink,
             child: Text(
               number,
               style: const TextStyle(
@@ -119,7 +120,7 @@ class AgentScreen extends StatelessWidget {
                                 width: 8,
                                 height: 8,
                                 decoration: const BoxDecoration(
-                                  color: AppColors.online,
+                                  color: DesignTokens.success,
                                   shape: BoxShape.circle,
                                 ),
                               ),
@@ -150,25 +151,25 @@ class AgentScreen extends StatelessWidget {
               children: <Widget>[
                 _capabilityCard(
                   context,
-                  icon: Icons.chat_bubble_outline,
+                  icon: AppIconKind.chat,
                   title: 'Chat',
                   description: 'Ask questions, brainstorm and get answers.',
                 ),
                 _capabilityCard(
                   context,
-                  icon: Icons.mic_outlined,
+                  icon: AppIconKind.mic,
                   title: 'Voice',
                   description: 'Talk hands-free and hear replies read aloud.',
                 ),
                 _capabilityCard(
                   context,
-                  icon: Icons.folder_outlined,
+                  icon: AppIconKind.folder,
                   title: 'Files',
                   description: 'Attach documents and images to discuss.',
                 ),
                 _capabilityCard(
                   context,
-                  icon: Icons.build_outlined,
+                  icon: AppIconKind.wrench,
                   title: 'Tools',
                   description: 'Search, summaries, plans and calculations.',
                 ),
@@ -200,7 +201,7 @@ class AgentScreen extends StatelessWidget {
                 Expanded(
                   child: OutlinedButton.icon(
                     onPressed: onOpenPrompts,
-                    icon: const Icon(Icons.bolt_outlined),
+                    icon: const AppIcon(AppIconKind.bolt),
                     label: const Text('Prompts'),
                   ),
                 ),
@@ -208,7 +209,7 @@ class AgentScreen extends StatelessWidget {
                 Expanded(
                   child: OutlinedButton.icon(
                     onPressed: onOpenTools,
-                    icon: const Icon(Icons.build_outlined),
+                    icon: const AppIcon(AppIconKind.wrench),
                     label: const Text('Tools'),
                   ),
                 ),

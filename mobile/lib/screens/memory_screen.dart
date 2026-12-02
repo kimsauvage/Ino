@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../widgets/app_icons.dart';
 
 import '../theme/app_theme.dart';
 
@@ -61,7 +62,7 @@ class _MemoryScreenState extends State<MemoryScreen> {
         title: Text('Memory', style: theme.textTheme.titleLarge),
         actions: <Widget>[
           IconButton(
-            icon: const Icon(Icons.add),
+            icon: const AppIcon(AppIconKind.plus),
             tooltip: 'Add a memory',
             onPressed: _addFact,
           ),
@@ -85,10 +86,9 @@ class _MemoryScreenState extends State<MemoryScreen> {
                       child: Column(
                         mainAxisSize: MainAxisSize.min,
                         children: <Widget>[
-                          Icon(
-                            Icons.psychology_outlined,
+                          AppIcon(AppIconKind.brain,
                             size: 56,
-                            color: theme.colorScheme.primary.withOpacity(0.4),
+                            color: theme.colorScheme.primary.withValues(alpha: 0.4),
                           ),
                           const SizedBox(height: 16),
                           Text(
@@ -109,7 +109,7 @@ class _MemoryScreenState extends State<MemoryScreen> {
                     separatorBuilder: (context, index) => Divider(
                       height: 1,
                       indent: 72,
-                      color: Theme.of(context).dividerColor.withOpacity(0.4),
+                      color: Theme.of(context).dividerColor.withValues(alpha: 0.4),
                     ),
                     itemBuilder: (context, index) {
                       final fact = _facts[index];
@@ -117,12 +117,11 @@ class _MemoryScreenState extends State<MemoryScreen> {
                         key: ValueKey<String>(fact),
                         direction: DismissDirection.endToStart,
                         background: Container(
-                          color: AppColors.danger,
+                          color: DesignTokens.error,
                           alignment: Alignment.centerRight,
                           padding: const EdgeInsets.only(right: 20),
-                          child: const Icon(
-                            Icons.delete_outline,
-                            color: Colors.white,
+                          child: const AppIcon(AppIconKind.trash,
+                            color: DesignTokens.onAccent,
                           ),
                         ),
                         onDismissed: (_) {
@@ -138,18 +137,17 @@ class _MemoryScreenState extends State<MemoryScreen> {
                             width: 44,
                             height: 44,
                             decoration: BoxDecoration(
-                              color: theme.colorScheme.primary.withOpacity(0.08),
+                              color: theme.colorScheme.primary.withValues(alpha: 0.08),
                               borderRadius:
-                                  BorderRadius.circular(AppRadius.md),
+                                  BorderRadius.circular(DesignTokens.radiusMd),
                             ),
-                            child: Icon(
-                              Icons.psychology_outlined,
+                            child: AppIcon(AppIconKind.brain,
                               color: theme.colorScheme.primary,
                             ),
                           ),
                           title: Text(fact),
                           trailing: IconButton(
-                            icon: const Icon(Icons.delete_outline),
+                            icon: const AppIcon(AppIconKind.trash),
                             tooltip: 'Delete this memory',
                             onPressed: () {
                               setState(() => _facts.removeAt(index));
@@ -164,7 +162,7 @@ class _MemoryScreenState extends State<MemoryScreen> {
       ),
       floatingActionButton: FloatingActionButton.extended(
         onPressed: _addFact,
-        icon: const Icon(Icons.add),
+        icon: const AppIcon(AppIconKind.plus),
         label: const Text('Add memory'),
       ),
     );

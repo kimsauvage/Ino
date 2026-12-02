@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../widgets/app_icons.dart';
 
 /// Help & support: FAQ accordion + contact support (mock).
 class HelpScreen extends StatelessWidget {
@@ -102,7 +103,7 @@ class HelpScreen extends StatelessWidget {
                         ),
                       );
                     },
-                    icon: const Icon(Icons.mail_outline),
+                    icon: const AppIcon(AppIconKind.mail),
                     label: const Text('Contact support'),
                   ),
                 ],

@@ -1,13 +1,16 @@
 import 'package:flutter/material.dart';
 
-import '../theme/app_theme.dart';
+import '../theme/design_tokens.dart';
+import 'mascot.dart';
 
 /// Shared agent avatar used across the app (chat bubbles, app bars,
 /// welcome screen, agent screen, profile screen).
 ///
 /// Tries the generated avatar asset first
-/// (`assets/images/agent_avatar.png`) and falls back to the gradient
-/// spark mark when the asset is missing, so the UI never breaks.
+/// (`assets/images/agent_avatar.png`, shown in a soft rounded square)
+/// and falls back to the drawn mascot [Mascot] — flat, no gradient,
+/// no glow — so the UI never breaks and the character stays
+/// consistent everywhere.
 class AgentAvatar extends StatelessWidget {
   const AgentAvatar({super.key, this.size = 40});
 
@@ -18,42 +21,21 @@ class AgentAvatar extends StatelessWidget {
     return SizedBox(
       width: size,
       height: size,
-      child: ClipOval(
+      child: ClipRRect(
+        borderRadius: BorderRadius.circular(
+          size * DesignTokens.radiusCard / 40,
+        ),
         child: Image.asset(
           'assets/images/agent_avatar.png',
           width: size,
           height: size,
           fit: BoxFit.cover,
-          errorBuilder: (context, error, stackTrace) =>
-              _FallbackAvatar(size: size),
+          errorBuilder: (context, error, stackTrace) => Mascot(
+            size: size,
+            interactive: false,
+            tiltEnabled: false,
+          ),
         ),
-      ),
-    );
-  }
-}
-
-class _FallbackAvatar extends StatelessWidget {
-  const _FallbackAvatar({required this.size});
-
-  final double size;
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      width: size,
-      height: size,
-      decoration: const BoxDecoration(
-        gradient: LinearGradient(
-          colors: <Color>[AppColors.navy, AppColors.navyLight],
-          begin: Alignment.topLeft,
-          end: Alignment.bottomRight,
-        ),
-        shape: BoxShape.circle,
-      ),
-      child: Icon(
-        Icons.auto_awesome,
-        color: AppColors.amber,
-        size: size * 0.55,
       ),
     );
   }

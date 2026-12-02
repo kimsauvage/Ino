@@ -27,49 +27,49 @@ class _Tool {
 class _ToolsScreenState extends State<ToolsScreen> {
   final List<_Tool> _tools = <_Tool>[
     _Tool(
-      icon: Icons.public_outlined,
+      icon: AppIconKind.globe,
       name: 'Web search',
       description: 'Let Ino search the web for fresh answers.',
       enabled: true,
     ),
     _Tool(
-      icon: Icons.folder_outlined,
+      icon: AppIconKind.folder,
       name: 'File reader',
       description: 'Read PDFs, docs and images you attach.',
       enabled: true,
     ),
     _Tool(
-      icon: Icons.calendar_month_outlined,
+      icon: AppIconKind.calendar,
       name: 'Calendar',
       description: 'Check your schedule and plan around it.',
       enabled: false,
     ),
     _Tool(
-      icon: Icons.cloud_outlined,
+      icon: AppIconKind.cloud,
       name: 'Weather',
       description: 'Current weather and forecasts for your trips.',
       enabled: true,
     ),
     _Tool(
-      icon: Icons.code_outlined,
+      icon: AppIconKind.code,
       name: 'Code runner',
       description: 'Run and explain code snippets.',
       enabled: false,
     ),
     _Tool(
-      icon: Icons.image_outlined,
+      icon: AppIconKind.image,
       name: 'Image generation',
       description: 'Create images from your descriptions.',
       enabled: false,
     ),
     _Tool(
-      icon: Icons.calculate_outlined,
+      icon: AppIconKind.table,
       name: 'Calculator',
       description: 'Math, conversions and estimates.',
       enabled: true,
     ),
     _Tool(
-      icon: Icons.mail_outline,
+      icon: AppIconKind.mail,
       name: 'Email drafts',
       description: 'Draft and polish emails in your tone.',
       enabled: true,
@@ -99,8 +99,8 @@ class _ToolsScreenState extends State<ToolsScreen> {
                 width: 44,
                 height: 44,
                 decoration: BoxDecoration(
-                  color: theme.colorScheme.primary.withOpacity(0.08),
-                  borderRadius: BorderRadius.circular(AppRadius.md),
+                  color: theme.colorScheme.primary.withValues(alpha: 0.08),
+                  borderRadius: BorderRadius.circular(DesignTokens.radiusMd),
                 ),
                 child: Icon(tool.icon, color: theme.colorScheme.primary),
               ),

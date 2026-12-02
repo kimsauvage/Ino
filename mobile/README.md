@@ -4,19 +4,25 @@ AI agent chat app template: one codebase for Android and iOS, built with
 Flutter (Dart). This is a **UI template only** — the chat works with a local
 mock agent. No backend, no account, no network calls.
 
-Design is inspired by the Muse app (Meta's AI assistant): clean, modern,
-chat-first, with light and dark themes and a deep navy + warm amber accent.
+Design is inspired by the Muse app (Meta's AI assistant): soft neutral
+surfaces, a rounded composer with a hairline border, pill buttons, a clear
+title hierarchy and a clean side menu. Editorial and minimal: warm paper
+background, warm ink text, hairlines instead of shadows, and ONE restrained
+amber accent. All tokens live in `lib/theme/design_tokens.dart`; the theme
+in `lib/theme/app_theme.dart` applies them. Icons are drawn in code
+(`lib/widgets/app_icons.dart`, 24×24 grid, 1.75 stroke, outline style) and
+the mascot Ino is drawn in code too (`lib/widgets/mascot.dart`).
 
 ## Screens
 
 | Screen | File | What it shows |
 |---|---|---|
-| Welcome / onboarding | `lib/screens/welcome_screen.dart` | Logo, tagline, feature highlights, sign in / create account / guest |
+| Welcome / onboarding | `lib/screens/welcome_screen.dart` | Mascot Ino (happy), tagline, feature highlights, sign in / create account / guest |
 | Sign in | `lib/screens/login_screen.dart` | Email + password, Google/Apple (mock), forgot password, guest |
 | Create account | `lib/screens/signup_screen.dart` | Name, email, password, confirm, validation |
-| Chats (home) | `lib/screens/home_screen.dart` | Search field, past conversations, new chat, search + files shortcuts |
-| Chat | `lib/screens/chat_screen.dart` | Message bubbles, typing indicator, suggestion chips, composer (text + mic + send), voice mode |
-| Voice | `lib/screens/voice_screen.dart` | Full-screen voice conversation: pulsing orb, waveform, transcript, end button |
+| Chats (home) | `lib/screens/home_screen.dart` | Side menu (drawer), search field, past conversations, new chat, search + files shortcuts |
+| Chat | `lib/screens/chat_screen.dart` | Message bubbles with entry animation, mascot typing indicator, suggestion chips, composer (text + mic + send), voice mode |
+| Voice | `lib/screens/voice_screen.dart` | Full-screen voice conversation: the mascot Ino animated per state (listening / thinking / speaking), waveform, transcript, end button |
 | Search | `lib/screens/search_screen.dart` | Live search across conversations and messages |
 | Files | `lib/screens/files_screen.dart` | Attachments list (PDF, image, audio…) with type icons and sizes |
 | Agent | `lib/screens/agent_screen.dart` | Agent card, capability cards, how it works, prompts + tools shortcuts |
@@ -27,7 +33,7 @@ chat-first, with light and dark themes and a deep navy + warm amber accent.
 | Memory | `lib/screens/memory_screen.dart` | Saved facts the agent remembers, add / delete |
 | Notifications | `lib/screens/notifications_screen.dart` | Notifications list, unread badges, mark all read |
 | Settings | `lib/screens/settings_screen.dart` | Hub: profile, subscription, appearance, language, voice, notifications, memory, tools, help, about, data, sign out |
-| Appearance | `lib/screens/appearance_screen.dart` | Theme (light/dark/system) + accent color picker with preview |
+| Appearance | `lib/screens/appearance_screen.dart` | Theme (light/dark/system) + one accent only: Amber or Ink, with preview |
 | Language | `lib/screens/language_screen.dart` | Language picker list |
 | Help & support | `lib/screens/help_screen.dart` | FAQ accordion + contact support |
 | About | `lib/screens/about_screen.dart` | App icon, version, terms, privacy, open source licenses |
@@ -48,7 +54,8 @@ mobile/
 └── lib/
     ├── main.dart           # entry point, theme + accent state, auth flow, navigation
     ├── theme/
-    │   └── app_theme.dart  # colors, light/dark themes (accent parameter), bubble styles
+    │   ├── design_tokens.dart  # colors, typography, spacing, radii, shadows (single source of truth)
+    │   └── app_theme.dart  # light/dark ThemeData built from the tokens
     ├── models/
     │   ├── conversation.dart
     │   └── message.dart
@@ -76,7 +83,11 @@ mobile/
     │   ├── help_screen.dart
     │   └── about_screen.dart
     └── widgets/
-        ├── agent_avatar.dart   # asset avatar with gradient fallback
+        ├── app_icons.dart      # custom vector icon set (24×24, 1.75 stroke, outline)
+        ├── mascot.dart         # mascot Ino, drawn in code (idle/listening/thinking/speaking/happy, 3D tilt, tap reactions)
+        ├── pressable.dart      # Pressable (spring press effect) + FadeSlideIn (entry animation)
+        ├── transitions.dart    # FadeSlidePageRoute (fade + 12 px slide)
+        ├── agent_avatar.dart   # asset avatar with drawn-mascot fallback
         ├── message_bubble.dart
         ├── composer.dart
         ├── conversation_tile.dart
@@ -107,12 +118,14 @@ flutter build ios      # iOS (macOS + Xcode required)
 
 ## App icon & agent avatar
 
-- `assets/icon/app_icon.png` — 1024×1024 launcher icon source (deep navy
-  rounded square, amber chat bubble + spark, no text).
-- `assets/images/agent_avatar.png` — agent avatar shown in chat bubbles,
-  app bars, the welcome screen, the agent screen and the profile screen.
-  If the file is missing at runtime, the UI falls back to the gradient
-  spark avatar automatically.
+- `assets/icon/app_icon.png` — 1024×1024 launcher icon source: flat solid
+  ink square, one small amber diamond mark (outline + center dot), generous
+  negative space, no text, no glow.
+- `assets/images/agent_avatar.png` — 512×512 agent avatar: the same amber
+  diamond mark, small and centered on a warm paper background. Shown in
+  chat bubbles, app bars, the welcome screen, the agent screen and the
+  profile screen. If the file is missing at runtime, the UI falls back to
+  the drawn mascot Ino automatically.
 
 Generate the native launcher icons from the app icon:
 
@@ -126,6 +139,27 @@ dart run flutter_launcher_icons
 > tooling — add `assets/icon/app_icon.png` and
 > `assets/images/agent_avatar.png` to the repo (GitHub web upload or a
 > local `git push`) before running the command above.
+
+## Design system
+
+- **Palette**: warm paper `#FAF7F1`, ink `#1C1917`, hairlines `#E7E0D3`,
+  one amber accent `#B07E2E` (dark: `#D9A441` on `#171310`). Muted
+  semantic colors (success `#5F7D5A`, error `#B0512F`). No gradients,
+  no glow, no saturated colors.
+- **Typography**: system font, tight letter-spacing on headings (−0.5),
+  display 32 / headline 24 / title 20 / 16 / body 15 / caption 11.
+- **Spacing**: strict 4/8 pt grid. **Radii**: cards 16, inputs 24,
+  buttons/chips pill, bubbles 18. **Elevation**: flat; one subtle
+  shadow token for floating elements only.
+- **Icons**: `AppIcon(AppIconKind.chat)` — custom-drawn, one consistent
+  outline style. Brand glyphs (Apple, Google) still use Material icons.
+- **Mascot**: `Mascot(state: MascotState.happy, size: 120)` — idle
+  breathing + blinking, Matrix4 tilt following the finger, tap = jump +
+  wave + happy expression. Used on welcome, in chat (avatar + typing),
+  on the voice screen and in empty states.
+- **Micro-interactions**: `Pressable` wraps every tappable element
+  (scale 0.96 + spring return + faint ripple); messages enter with
+  `FadeSlideIn`; screens transition with `FadeSlidePageRoute`.
 
 ## What is mock vs real
 

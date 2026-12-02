@@ -1,7 +1,8 @@
 import 'package:flutter/material.dart';
 
 import '../theme/app_theme.dart';
-import '../widgets/agent_avatar.dart';
+import '../widgets/app_icons.dart';
+import '../widgets/mascot.dart';
 
 /// First screen: logo, tagline, feature highlights, "Start chatting".
 class WelcomeScreen extends StatelessWidget {
@@ -20,7 +21,7 @@ class WelcomeScreen extends StatelessWidget {
   /// Opens the sign-up screen.
   final VoidCallback onSignUp;
 
-  Widget _featureRow(BuildContext context, IconData icon, String text) {
+  Widget _featureRow(BuildContext context, AppIconKind icon, String text) {
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: 6),
       child: Row(
@@ -29,10 +30,10 @@ class WelcomeScreen extends StatelessWidget {
             width: 36,
             height: 36,
             decoration: BoxDecoration(
-              color: Theme.of(context).colorScheme.primary.withOpacity(0.08),
-              borderRadius: BorderRadius.circular(AppRadius.md),
+              color: Theme.of(context).colorScheme.primary.withValues(alpha: 0.08),
+              borderRadius: BorderRadius.circular(DesignTokens.radiusMd),
             ),
-            child: Icon(
+            child: AppIcon(
               icon,
               size: 20,
               color: Theme.of(context).colorScheme.primary,
@@ -60,14 +61,14 @@ class WelcomeScreen extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: <Widget>[
               const Spacer(flex: 2),
-              Center(
-                child: AgentAvatar(size: 96),
+              const Center(
+                child: Mascot(state: MascotState.happy, size: 120),
               ),
               const SizedBox(height: 24),
               Text(
                 'Ino',
                 textAlign: TextAlign.center,
-                style: theme.textTheme.headlineMedium?.copyWith(fontSize: 36),
+                style: theme.textTheme.displayLarge?.copyWith(fontSize: 36),
               ),
               const SizedBox(height: 8),
               Text(
@@ -75,19 +76,19 @@ class WelcomeScreen extends StatelessWidget {
                 textAlign: TextAlign.center,
                 style: theme.textTheme.bodyMedium?.copyWith(
                   color: isDark
-                      ? AppColors.darkTextSecondary
-                      : AppColors.lightTextSecondary,
+                      ? DesignTokens.inkSecondaryDark
+                      : DesignTokens.inkSecondary,
                   height: 1.5,
                 ),
               ),
               const SizedBox(height: 32),
-              _featureRow(context, Icons.chat_bubble_outline,
+              _featureRow(context, AppIconKind.chat,
                   'Chat with an agent that remembers context'),
-              _featureRow(context, Icons.mic_outlined,
+              _featureRow(context, AppIconKind.mic,
                   'Talk with your voice, hands-free'),
               _featureRow(
-                  context, Icons.folder_outlined, 'Attach files and images'),
-              _featureRow(context, Icons.build_outlined,
+                  context, AppIconKind.folder, 'Attach files and images'),
+              _featureRow(context, AppIconKind.wrench,
                   'Use tools: search, summaries, plans and more'),
               const Spacer(flex: 2),
               ElevatedButton(

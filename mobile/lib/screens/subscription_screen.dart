@@ -13,9 +13,9 @@ class SubscriptionScreen extends StatelessWidget {
       child: Row(
         children: <Widget>[
           Icon(
-            included ? Icons.check_circle : Icons.cancel_outlined,
+            included ? AppIconKind.checkCircle : AppIconKind.close,
             size: 20,
-            color: included ? AppColors.online : AppColors.danger,
+            color: included ? DesignTokens.success : DesignTokens.error,
           ),
           const SizedBox(width: 10),
           Expanded(
@@ -39,9 +39,9 @@ class SubscriptionScreen extends StatelessWidget {
     final theme = Theme.of(context);
     return Card(
       shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(AppRadius.lg),
+        borderRadius: BorderRadius.circular(DesignTokens.radiusCard),
         side: BorderSide(
-          color: isPro ? AppColors.amber : theme.dividerColor,
+          color: isPro ? DesignTokens.accent : theme.dividerColor,
           width: isPro ? 2 : 1,
         ),
       ),
@@ -61,15 +61,15 @@ class SubscriptionScreen extends StatelessWidget {
                       vertical: 4,
                     ),
                     decoration: BoxDecoration(
-                      color: AppColors.amber,
-                      borderRadius: BorderRadius.circular(AppRadius.xl),
+                      color: DesignTokens.accent,
+                      borderRadius: BorderRadius.circular(DesignTokens.radiusInput),
                     ),
                     child: const Text(
                       'RECOMMENDED',
                       style: TextStyle(
                         fontSize: 11,
                         fontWeight: FontWeight.w800,
-                        color: AppColors.navyDark,
+                        color: DesignTokens.ink,
                       ),
                     ),
                   ),
